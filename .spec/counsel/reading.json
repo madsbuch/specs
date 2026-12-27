@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Reading",
   "summary": "The agent can read the app's data, with SQL or read tools that can't write.",
   "order": 4,

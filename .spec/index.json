@@ -1,6 +1,6 @@
 {
-  "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Shared specs",
-  "summary": "Parts of a spec that several products share.",
-  "description": "Each folder here is a shared part. A product copies it into its own spec, at the same path, and records which commit it copied."
+  "summary": "The `.spec` format and shared spec parts that several products build on.",
+  "description": "This repository is the nexus for `.spec`: it publishes the format guide (`spec-llms.txt`) and item schema (`schema/spec.schema.json`), and each folder here is a shared part that a product copies into its own `.spec` and tracks by commit and tree."
 }

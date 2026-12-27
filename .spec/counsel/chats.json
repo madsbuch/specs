@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Chats",
   "summary": "Each conversation is a chat of its own, kept to come back to.",
   "order": 3,

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Discovery",
   "summary": "How the devices of a collection find each other on the local network.",
   "order": 1,

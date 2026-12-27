@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Identity",
   "summary": "The agent is a profession, not a persona.",
   "order": 1,

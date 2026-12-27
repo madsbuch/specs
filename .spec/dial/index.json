@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Dial",
   "summary": "The app's settings: one entry to them, set apart from the app's own menu, sections one level deep, and changes that apply as they are made.",
   "shared": {

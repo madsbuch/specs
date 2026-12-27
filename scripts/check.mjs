@@ -1,25 +1,54 @@
 #!/usr/bin/env node
-// Checks this repository's spec: every item fits the spec schema, no id is used
-// twice, every reference resolves, versions carry their history, and every
-// shared part has an identity (a permanent id, its folder named after its
-// title, every id in its namespace) and stands on its own, since a product may
-// copy it without the others: it refers only to itself, and its groundwork
-// names no other part.
+// Checks this repository's spec format nexus (`schema/spec.schema.json` and
+// `spec-llms.txt`) and every shared part in `.spec`: every item fits the spec
+// schema, no id is used twice, every reference resolves, versions carry their
+// history, and every shared part has an identity (a permanent id, its folder
+// named after its title, every id in its namespace) and stands on its own,
+// since a product may copy it without the others: it refers only to itself, and
+// its groundwork names no other part.
 //
-//   npm run check
+//   bun run check   (or: npm run check)
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import { walk } from "./lib.mjs";
 
-const SCHEMA_URL = "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json";
-const SPEC = join(resolve(dirname(fileURLToPath(import.meta.url)), ".."), ".spec");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const CANONICAL_SCHEMA_URL = "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json";
+const LOCAL_SCHEMA_PATH = process.env.SPEC_SCHEMA || join(ROOT, "schema", "spec.schema.json");
+const LLMS_PATH = join(ROOT, "spec-llms.txt");
+const SPEC = join(ROOT, ".spec");
 const problems = [];
 
-// The schema the spec follows. SPEC_SCHEMA can name a local copy.
-const schema = process.env.SPEC_SCHEMA ? JSON.parse(readFileSync(process.env.SPEC_SCHEMA, "utf8")) : await (await fetch(SCHEMA_URL)).json();
+if (!existsSync(LOCAL_SCHEMA_PATH)) {
+  console.error(`Missing canonical schema at ${LOCAL_SCHEMA_PATH}`);
+  process.exit(1);
+}
+const schemaText = readFileSync(LOCAL_SCHEMA_PATH, "utf8");
+const schema = JSON.parse(schemaText);
+if (!process.env.SPEC_SCHEMA && schema.$id !== CANONICAL_SCHEMA_URL) {
+  problems.push(`schema/spec.schema.json: $id should be "${CANONICAL_SCHEMA_URL}", got "${schema.$id}".`);
+}
 const validate = new Ajv2020({ allErrors: true, strict: false }).compile(schema);
+
+// Verify `spec-llms.txt` exists at the root and embeds the exact schema and valid examples.
+if (!existsSync(LLMS_PATH)) {
+  problems.push("spec-llms.txt: missing from repository root.");
+} else {
+  const llms = readFileSync(LLMS_PATH, "utf8");
+  const indentedSchema = schemaText
+    .trimEnd()
+    .split("\n")
+    .map((line) => (line !== "" ? `    ${line}` : ""))
+    .join("\n");
+  if (!llms.includes(indentedSchema)) {
+    problems.push("spec-llms.txt: embedded `## The schema` block does not match schema/spec.schema.json.");
+  }
+  if (!llms.includes(CANONICAL_SCHEMA_URL)) {
+    problems.push(`spec-llms.txt: does not reference ${CANONICAL_SCHEMA_URL}.`);
+  }
+}
 
 /** An item's id: its path in .spec without .json; a folder's index.json is the folder. */
 const itemId = (path) => {

@@ -5,8 +5,8 @@
 // Run it from the product repository's root, with this repository checked out
 // beside it at the commit you want:
 //
-//   node ../spec-repo/scripts/import.mjs tandem        copy (or update) the part "tandem"
-//   node ../spec-repo/scripts/import.mjs --check       check every imported part is unchanged
+//   node ../specs/scripts/import.mjs tandem        copy (or update) the part "tandem"
+//   node ../specs/scripts/import.mjs --check       check every imported part is unchanged
 //
 // The part lands at the same path it has here (.spec/tandem), so references
 // inside it keep working. The copy must not be edited by hand: --check fails

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Counsel",
   "summary": "An agent in the app, on a model from OpenRouter: it reads the app's data, changes it when asked, and keeps each conversation as a chat of its own.",
   "shared": {

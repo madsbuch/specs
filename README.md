@@ -1,21 +1,27 @@
-# Shared specs
+# Specs
 
-Parts of a spec that more than one product uses. Each folder in `.spec` is one
-shared part, with a name, a logo and a permanent id, written in the [spec format](https://github.com/madsbuch/better-github/blob/main/spec-llms.txt).
+The nexus for the `.spec` format and the shared specification parts that more than
+one product builds on:
+
+- **[`spec-llms.txt`](spec-llms.txt)** — Complete standalone format guide for coding agents (how a `.spec` folder is structured, versioning, deprecation, reconciliation, consistency checks, and adopting shared parts).
+- **[`schema/spec.schema.json`](schema/spec.schema.json)** — JSON Schema (`https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json`) that every `.spec/**/*.json` item follows.
+- **Shared parts (`.spec/<part>/`)** — Reusable specification parts, each with a name, a logo and a permanent id, written in the [spec format](spec-llms.txt).
+
 A product copies the parts it uses into its own `.spec`, at the same path, and
 records which commit it copied. The product's spec then reads, compares and
 checks like any other, and its code cites the shared requirements by id
-(`// Spec: tandem.SYN-5`) as it cites its own.
+(`// Spec: charter.SPC-1`, `// Spec: tandem.SYN-5`) as it cites its own.
 
 | | Part | Id | What it says | Used by |
 | --- | --- | --- | --- | --- |
+| <img src=".spec/charter/logo.png" width="40" alt=""> | [Charter](.spec/charter) | `charter` | The `.spec` system itself: reading, validating and searching a repository's `.spec` folder, comparing two versions by meaning and promises taken away, reworking entries with automatic version and deprecation bookkeeping, browsing shared-spec catalogues, and generating standalone prompts and handovers for coding agents. | Better GitHub, Atlas |
 | <img src=".spec/tandem/logo.png" width="40" alt=""> | [Tandem](.spec/tandem) | `tandem` | Peer-to-peer sync between a collection's devices on the local network: discovery, pairing, the channel, merging (SQLite rows by hybrid logical clock), change tracking, snapshots, and saying why a device can't be reached. | Commonplace |
 | <img src=".spec/keel/logo.png" width="40" alt=""> | [Keel](.spec/keel) | `keel` | Engineering rules for an app of React and TypeScript in a Tauri shell, over SQLite: the stack, a build that fails on any type or lint error, packages only once they've aged, type safety (no casts, `!`, `any` or unsafe Rust) and the JSON boundary (untrusted JSON only through a schema, with a library such as zod). | Commonplace |
 | <img src=".spec/counsel/logo.png" width="40" alt=""> | [Counsel](.spec/counsel) | `counsel` | An agent in the app on a model from OpenRouter: a profession rather than a persona, the user's own key and choice of model, conversations kept as separate chats, reading the app's data with SQL or read tools that can't write, and changing the app when asked. | |
 | <img src=".spec/dial/logo.png" width="40" alt=""> | [Dial](.spec/dial) | `dial` | The app's settings: one entry to them, set apart from the app's own menu (at the far end of a top bar, the bottom of a side bar, the last of the tabs), sections nested one level deep, each with an address of its own, and changes that apply as they are made, unless they must be checked. | |
 
-This repository is a spec itself, so Better GitHub browses it, compares its
-versions and reviews its pull requests like any other.
+This repository is a spec itself, so Better GitHub and Atlas browse it, compare
+its versions and review its changes like any other.
 
 ## Writing a shared part
 
@@ -26,16 +32,16 @@ one part without the others:
   it an identity:
 
   ```json
-  { "title": "Tandem", "shared": { "id": "tandem", "logo": "tandem/logo.png" } }
+  { "title": "Charter", "shared": { "id": "charter", "logo": "charter/logo.png" } }
   ```
 
   The title is the part's name, and the folder is named after it. The logo is a
   square picture in the folder.
 - **The permanent id never changes.** The name, the folder and the logo can: a
   renamed part keeps its id, and the products that copied it follow it by that id.
-- **Every id in the part starts with the permanent id and a dot**: `tandem.SYN-5`,
-  `tandem.pairing-lifetime`. Ids from different parts never collide, and never
-  collide with a product's own.
+- **Every id in the part starts with the permanent id and a dot**: `charter.SPC-1`,
+  `tandem.SYN-5`, `tandem.pairing-lifetime`. Ids from different parts never
+  collide, and never collide with a product's own.
 - **It uses no product's words.** Name the thing the product shares in neutral
   terms and say in the part's description what it means; the product's spec says
   what it is there ("a book is a collection"). Don't name another product.
@@ -64,8 +70,8 @@ one part without the others:
   ]
   ```
 
-`npm run check` checks all of this, together with the schema, references and
-histories.
+`bun run check` (or `npm run check`) checks all of this, together with the schema,
+`spec-llms.txt`, references and histories.
 
 ## Using a shared part in a product
 
@@ -73,29 +79,28 @@ Check this repository out beside the product, at the commit you want, and run
 from the product's root:
 
 ```sh
-node ../spec-repo/scripts/import.mjs tandem
+node ../specs/scripts/import.mjs charter
 ```
 
-Or in Better GitHub: add this repository under *You → Shared specs*, then *Use in…*
-on a part. Either way, the product's `.spec/tandem` is replaced with this
+Or in Better GitHub: add `madsbuch/specs` under *You → Shared specs*, then *Use in…*
+on a part. Either way, the product's `.spec/charter` is replaced with this
 repository's, and where it came from is recorded in the product's root item,
 `.spec/index.json`:
 
 ```json
 "imports": [
   {
-    "id": "tandem",
-    "at": "tandem",
-    "from": "madsbuch/spec-repo",
+    "id": "charter",
+    "at": "charter",
+    "from": "madsbuch/specs",
     "commit": "<the commit it was copied from>",
-    "tree": "<git's id for .spec/tandem at that commit>",
-    "order": 7,
+    "tree": "<git's id for .spec/charter at that commit>",
+    "order": 1,
     "values": [
-      { "id": "tandem.pairing-lifetime", "value": "5min", "reason": "Pairing happens at a desk; a shorter window leaks less." }
+      { "id": "charter.list-page", "value": 200, "reason": "Desktop windows fit taller lists before paging." }
     ],
     "waived": [
-      { "ref": "#tandem.SYN-17", "reason": "There is no Android app." },
-      { "ref": "tandem/snapshots", "reason": "The product keeps its own backups." }
+      { "ref": "charter/catalogue", "reason": "The app works on a single local checkout rather than remote repositories." }
     ]
   }
 ]
@@ -111,9 +116,9 @@ repository's, and where it came from is recorded in the product's root item,
   requirement of its own, and is built before the part; a waiver goes into the
   import's `waived`, with the operator's reason. `import.mjs` prints
   the groundwork after copying, and on an update marks what is new. See
-  *Adopting a shared part* in the [spec format](https://github.com/madsbuch/better-github/blob/main/spec-llms.txt).
+  *Adopting a shared part* in [`spec-llms.txt`](spec-llms.txt).
 - **Don't edit the copy.** Git gives a folder an id made from its files, so
-  `tree` says exactly what was copied. `node ../spec-repo/scripts/import.mjs --check`
+  `tree` says exactly what was copied. `node ../specs/scripts/import.mjs --check`
   fails when the copy differs, and a product's spec test can do the same. To change
   a shared part, change it here and import it again.
 - **What a product can change is in its `imports` entry.** These are `order` (where the part

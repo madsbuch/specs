@@ -1,5 +1,5 @@
 {
-  "name": "spec-repo",
+  "name": "specs",
   "private": true,
   "type": "module",
   "scripts": {

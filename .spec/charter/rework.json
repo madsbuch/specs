@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
+  "title": "Reworking",
+  "summary": "Revise, deprecate and add entries while reading the spec, then hand the validated changes over.",
+  "order": 2,
+  "description": "Reading a spec is when what is wrong with it shows. Switching the spec browser to reworking adds controls on the same pages to draft revisions, additions and deprecations with automatic version and deprecation bookkeeping before handing the changes to a coding agent or applying them.",
+  "stories": [
+    {
+      "id": "charter.US-RWK-1",
+      "as": "someone shaping a product's spec",
+      "want": "to change it where I read it and hand the validated result to a coding agent",
+      "soThat": "I never edit `.spec` JSON bookkeeping by hand",
+      "requirements": [
+        "#charter.RWK-1",
+        "#charter.RWK-2",
+        "#charter.RWK-3",
+        "#charter.RWK-4",
+        "#charter.RWK-5",
+        "#charter.RWK-6"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "charter.RWK-1",
+      "text": "Reworking switches on and off in the spec browser, overlaying a persisted on-device draft without touching repository files while drafting, and automatically dropping draft changes the source already has."
+    },
+    {
+      "id": "charter.RWK-2",
+      "text": "While reworking, a requirement can be added (with a suggested unused id continuing the part's numbering), revised (bumping `version` and recording what it said with a required `reason` in `history`, or keeping `version` for a wording fix), or deprecated with a `reason` and optional `replacedBy`.",
+      "related": [
+        "#charter.SPC-11",
+        "#charter.SPC-13"
+      ]
+    },
+    {
+      "id": "charter.RWK-3",
+      "text": "While reworking, user stories and typed named values (with type-fitting inputs and value `history` plus `reason` on change) can be added, revised and deprecated, a part's `title`, `summary`, `description` and `deprecation` can be edited, and new parts can be added."
+    },
+    {
+      "id": "charter.RWK-4",
+      "text": "Every draft change can be undone on its own, and all draft changes can be discarded at once."
+    },
+    {
+      "id": "charter.RWK-5",
+      "text": "Rework review compares the spec with and without the draft (pointing out anything taken away) and produces schema-valid `.spec` files for a self-contained coding-agent handover stating what changed and why, giving the complete changed files, and asking for the product to be brought in line.",
+      "related": [
+        "charter/changes"
+      ]
+    },
+    {
+      "id": "charter.RWK-6",
+      "text": "While reworking, `related` pointers on parts, requirements, stories and values can be set; the review lists related entries that didn't change, and the handover tells the coding agent to reconcile related and unlinked entries first and report contradictions instead of settling them.",
+      "related": [
+        "#charter.SPC-16",
+        "#charter.CHG-6"
+      ]
+    }
+  ],
+  "related": [
+    "charter",
+    "charter/changes"
+  ]
+}

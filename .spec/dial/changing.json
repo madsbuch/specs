@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Changing a setting",
   "summary": "Changes apply at once, unless they must be checked; what loses data comes last and is confirmed.",
   "order": 2,

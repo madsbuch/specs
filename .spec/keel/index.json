@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/madsbuch/better-github/main/schema/spec.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Keel",
   "summary": "Engineering rules for an app of React and TypeScript in a Tauri shell, over SQLite: the stack, the build, type safety and the JSON boundary.",
   "shared": {

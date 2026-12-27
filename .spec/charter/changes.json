@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
+  "title": "Changes",
+  "summary": "What differs between two versions of a spec, by part, story, requirement and named value.",
+  "order": 1,
+  "description": "A line diff of JSON files says which lines changed. Comparing two versions of a spec says what changed in meaning: which parts, stories, requirements and values were added, moved, reworded or taken away.",
+  "stories": [
+    {
+      "id": "charter.US-CHG-1",
+      "as": "someone deciding whether a change is ready",
+      "want": "to see what one spec promises that another doesn't, and anything it takes away",
+      "soThat": "I judge the change by what it means rather than by lines of JSON",
+      "requirements": [
+        "#charter.CHG-1",
+        "#charter.CHG-2",
+        "#charter.CHG-4",
+        "#charter.CHG-5",
+        "#charter.CHG-6"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "charter.CHG-1",
+      "text": "Items are matched by item id and requirements, user stories and values by their unique id across the whole spec (treating a side without a spec as empty and skipping files with identical git object ids), showing moved items and moved requirements as moved rather than removed."
+    },
+    {
+      "id": "charter.CHG-2",
+      "text": "Reworded fields, stories and requirements show word-level diffs and changed values show old and new previews with any recorded `reason`; level changes treat omitted `level` and `must` as equal; version bumps show `from` and `to` with their `reason`, while text or level edits at the same version are marked as wording fixes to verify."
+    },
+    {
+      "id": "charter.CHG-3",
+      "text": "Changes follow the outline's order with removed entries in their former place, unchanged requirements can unfold for context, changed figure files show both pictures, shared-part `groundwork` is compared by text and `ways`, and each changed item opens in the spec browser.",
+      "related": [
+        "#charter.SPC-26"
+      ]
+    },
+    {
+      "id": "charter.CHG-4",
+      "text": "Changes that take something away from the spec — deleted items or entries (which should have been deprecated), new deprecations with their reason, lowered requirement levels, and shortened, rewritten or regressed requirement histories — are listed above the comparison and flagged on each entry."
+    },
+    {
+      "id": "charter.CHG-5",
+      "text": "A summary counts added, changed, moved and removed items and requirements, and narrows the comparison to added, changed, moved, removed, or changes that take something away."
+    },
+    {
+      "id": "charter.CHG-6",
+      "text": "A comparison lists live entries that are related to something that changed and were not changed themselves, with what they say now and what they touch, so they can be checked.",
+      "related": [
+        "#charter.SPC-16",
+        "#charter.RWK-6"
+      ]
+    },
+    {
+      "id": "charter.CHG-7",
+      "text": "Long comparisons show `charter.changes-page` changes at a time."
+    }
+  ],
+  "values": [
+    {
+      "id": "charter.changes-page",
+      "type": "number",
+      "value": 50,
+      "unit": "changes",
+      "description": "How many spec changes show at once in a paged comparison."
+    }
+  ],
+  "related": [
+    "charter"
+  ]
+}

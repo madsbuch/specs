@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
+  "title": "Catalogue",
+  "summary": "A catalogue of shared spec parts and importing or updating one in a product.",
+  "order": 3,
+  "description": "Apps that sync, configure settings, run agents or browse specs alike can share the part of their spec that says how. The part is written once in a catalogue repository such as `madsbuch/specs`; each product copies it and records the import in `.spec/index.json`.",
+  "stories": [
+    {
+      "id": "charter.US-CAT-1",
+      "as": "someone who builds several apps",
+      "want": "to see the shared spec parts I could use and import or update one cleanly",
+      "soThat": "each app gets the same decisions without copying files by hand",
+      "requirements": [
+        "#charter.CAT-1",
+        "#charter.CAT-2",
+        "#charter.CAT-3",
+        "#charter.CAT-4",
+        "#charter.CAT-5",
+        "#charter.CAT-6"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "charter.CAT-1",
+      "text": "The app keeps a list of shared-spec catalogue repositories and lists each catalogue's shared parts (top-level folders whose `index.json` declares `shared.id`), showing each part's logo, name, permanent id, summary and counts of parts, requirements and values, and opening it in the spec browser.",
+      "related": [
+        "#charter.SPC-22"
+      ]
+    },
+    {
+      "id": "charter.CAT-2",
+      "text": "Before importing a shared part into a target repository, the tool explains what will change and refuses with the reason when the target already has its own part at that path, imports it from another catalogue, imports an overlapping part, uses any of the part's ids elsewhere, or has an unreadable root item, and tells when the target already has that version."
+    },
+    {
+      "id": "charter.CAT-3",
+      "text": "Importing or updating a shared part copies its files byte-for-byte, removes files dropped since an earlier copy, moves the copy and path waivers when the part was renamed in its catalogue (matched by permanent `id`), and records the import in `.spec/index.json` while keeping existing `order`, `values` and `waived` entries.",
+      "related": [
+        "#charter.SPC-19"
+      ]
+    },
+    {
+      "id": "charter.CAT-4",
+      "text": "In the spec browser, an imported part shows its logo, name, permanent id, source catalogue and commit, whether the copy matches its recorded tree, the values overridden and entries waived with their reasons, and whether the catalogue has a newer or renamed version.",
+      "related": [
+        "#charter.SPC-20",
+        "#charter.SPC-21",
+        "#charter.SPC-24"
+      ]
+    },
+    {
+      "id": "charter.CAT-5",
+      "text": "`spec-llms.txt` and import handovers state what adopting a shared part takes so a coding agent doesn't have to ask unnecessarily: make `groundwork` true first (asking the operator how only where groundwork doesn't hold yet), cite and meet every non-waived requirement, tie constants to named values with tests, deprecate superseded product entries with `replacedBy`, link related entries, leave product words and code structure alone, and report how groundwork was met.",
+      "related": [
+        "#charter.SPC-2",
+        "#charter.SPC-26"
+      ]
+    },
+    {
+      "id": "charter.CAT-6",
+      "text": "Updating a shared part lists for a coding agent how the part's `groundwork` changed since the replaced commit — new items with their `ways`, items whose `ways` changed, and removed items, or that the groundwork is unchanged.",
+      "related": [
+        "#charter.SPC-26",
+        "#charter.CHG-3",
+        "#charter.CAT-5"
+      ]
+    }
+  ],
+  "related": [
+    "charter"
+  ]
+}
