@@ -301,7 +301,16 @@
     },
     {
       "id": "charter.SPC-29",
-      "text": "A part's `figures` render images, audio clips and video from `.spec` inline (with optional `id`, `alt`, `caption`, `dependsOn`, `related` and `deprecation`), and setting an item's `layout` to `board` arranges its live figures (ordered into storyboard panels when chained with `dependsOn`) and `color` or `palette` values together as a tiled reference, mood or storyboard grid.",
+      "text": "A part's `figures` render images, audio clips and video from `.spec` inline (with optional `id`, `alt`, `caption`, `dependsOn`, `related` and `deprecation`), clicking an image figure opens it in a full-screen viewer with caption and keyboard navigation across the part's figures, and setting an item's `layout` to `board` arranges its live figures (ordered into storyboard panels when chained with `dependsOn`) and `color` or `palette` values together as a tiled reference, mood or storyboard grid.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A part's `figures` render images, audio clips and video from `.spec` inline (with optional `id`, `alt`, `caption`, `dependsOn`, `related` and `deprecation`), and setting an item's `layout` to `board` arranges its live figures (ordered into storyboard panels when chained with `dependsOn`) and `color` or `palette` values together as a tiled reference, mood or storyboard grid.",
+          "reason": "Board tiles and storyboard thumbnails are compact, so figure images need a full-screen view for inspecting details and stepping through panels.",
+          "date": "2026-12-28"
+        }
+      ],
       "related": [
         "#charter.SPC-4",
         "#charter.SPC-11",
