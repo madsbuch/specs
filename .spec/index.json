@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Shared specs",
-  "summary": "The `.spec` format and shared spec parts that several products build on.",
-  "description": "This repository is the nexus for `.spec`: it publishes the format guide (`spec-llms.txt`) and item schema (`schema/spec.schema.json`), and each folder here is a shared part that a product copies into its own `.spec` and tracks by commit and tree."
+  "summary": "The `.spec` format, domain skills and shared spec parts that works build on.",
+  "description": "This repository is the nexus for `.spec`: it publishes the format guide (`spec-llms.txt`), item schema (`schema/spec.schema.json`) and domain skills (`skills/`), and each folder here is a shared part that a work copies into its own `.spec` and tracks by commit and tree."
 }

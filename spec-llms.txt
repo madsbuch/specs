@@ -1,17 +1,17 @@
 # The spec format
 
-> A spec says what a product is meant to do. It is a `.spec` folder at the root of a repository: one JSON file per part of the product, all following one schema, each with requirements that can be checked against the product. This file is everything an agent needs to read, write and maintain one.
+> A spec says what a work is meant to be and do — whether software, a game, music, a musical or another work. It is a `.spec` folder at the root of a repository: one JSON file per part of the work, all following one schema, each with statements and media that can be checked against the work. This file is everything an agent needs to read, write and maintain one.
 
-The format, its schema and shared spec parts live at https://github.com/madsbuch/specs. Apps that speak the format, such as Better GitHub and Atlas, show a spec as an outline, compare two versions of it requirement by requirement, and rework or review its changes. The schema is also at https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json.
+The format, its schema, domain skills and shared spec parts live at https://github.com/madsbuch/specs. Apps that speak the format, such as Better GitHub and Atlas, show a spec as an outline, dependency flow and reference boards, compare two versions of it entry by entry, and rework or review its changes. The schema is also at https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json.
 
 ## Write little
 
-The user stories and the requirements are the spec. Everything else in a part is there to help a reader find and understand them, and should be as short as that takes.
+The stories and the requirements are the spec. Everything else in a part is there to help a reader find and understand them, and should be as short as that takes.
 
 - Say each thing once, in the one place it belongs. Don't restate a requirement in the description, or the description in the summary.
 - `summary`: one line.
 - `description`: a few sentences on what the part is and why it exists. Not a history of how it came to be, not a walk through its requirements. If it is longer than its requirements, it is too long.
-- A user story: one sentence in three short pieces (`as`, `want`, `soThat`). It says who wants what and why, never how.
+- A story: either one user-story sentence in three short pieces (`as`, `want`, `soThat`) saying who wants what and why, or one direct sentence (`text`) saying what someone experiencing the work is meant to feel, understand or take away — never how.
 - A requirement's `text`: one sentence, two at most. State what must hold. No "because", no background, no example unless the statement can't be understood without one.
 - Why something changed belongs in that requirement's `history` (`reason`); why something was dropped belongs in its `deprecation` (`reason`). Each is a sentence or two. Neither belongs in a description.
 - Don't explain the format, narrate what you did, hedge, or address the reader. Don't write a sentence to introduce the next one.
@@ -19,31 +19,32 @@ The user stories and the requirements are the spec. Everything else in a part is
 
 ## What a spec is made of
 
-- **Part** (an item): one `.json` file, one part of the product. It holds the stories and requirements of that part, and a title, a one-line summary and a short description to introduce them. Parts nest: folders are the outline.
-- **User story**: who wants what, and why. "As a commuter sending a file from a train, I want the upload to survive the tunnel, so that I don't have to start it again." It says what the part is for, and can name the requirements that together make it true.
-- **Requirement**: one statement about what the product does, or how it is built, that can be checked against the product. "An upload that fails with a network error is retried, up to five times." It has a level: `must`, `should` or `may`.
-- **Named value**: something the product decides once and uses in many places: a color, a size, a time, a limit, a piece of wording, a font, a fixed list of names. It has a name (`retry.max`, `color.accent`) that requirements use instead of repeating the value.
+- **Part** (an item): one `.json` file, one part of the work. It holds the stories, requirements, values and media of that part, and a title, a one-line summary and a short description to introduce them. Parts nest: folders are the outline. Setting `layout` to `"board"` presents the part's figures (ordered as storyboard panels when chained with `dependsOn`) and color or palette values together as a reference, mood or storyboard grid.
+- **Story**: either a user story ("As a commuter sending a file from a train, I want the upload to survive the tunnel, so that I don't have to start it again") or an experiential intent ("The listener hears the main motif fracture before the second act begins"). It says what the part is for, and can name the `requirements` that together make it true.
+- **Requirement**: one statement about what the work does, contains or obeys that can be checked against the work ("An upload that fails with a network error is retried, up to five times", "The bridge modulates up a minor third over four bars", "Stamina pauses regeneration while sprinting"). It has a level: `must`, `should` or `may`.
+- **Named value**: something the work decides once and uses in many places: a color, a multi-color palette, a size, a time, a number or measure (such as a limit or tempo), a piece of wording or notation, a font, a fixed list of names. It has a name (`retry.max`, `palette.act-1`) that requirements use instead of repeating the value.
 - **Earlier version**: what a requirement said before its meaning changed, kept with the reason it changed.
-- **Deprecation**: the record on a story, requirement, value or part that is no longer wanted, kept with the reason. Nothing is deleted.
-- **Figure**: a picture a part shows, such as a screenshot, a mockup or a diagram. It is an image file (PNG, JPEG, GIF, WebP or AVIF) stored inside `.spec`; the part names it by path and can give it alt text and a caption.
-- **Related**: a pointer from a part, story, requirement or value to another. It says only that the two touch: a change to one may matter to the other. It is written at one end and holds from both.
+- **Deprecation**: the record on a story, requirement, value, figure or part that is no longer wanted, kept with the reason. Nothing is deleted.
+- **Figure**: a piece of media a part shows or plays — an image (PNG, JPEG, GIF, WebP, AVIF, SVG), audio clip (MP3, OGG, WAV, M4A, FLAC) or video (MP4, WebM) stored inside `.spec`. The part names it by path and can give it an optional `id`, alt text, caption, links and deprecation.
+- **Depends on** (`dependsOn`): a directed, acyclic pointer from a part, requirement or figure to another entry or part that must hold or come first — whether a logical prerequisite (stamina regeneration depending on sprinting) or temporal/narrative order (storyline beats, musical sections, quest gates). A cycle, or a live entry depending on something deprecated, is a problem.
+- **Related**: a symmetric pointer from a part, story, requirement, value or figure to another. It says only that the two touch: a change to one may matter to the other. It is written at one end and holds from both.
 
-Stories and requirements are what matters; the rest serves them. A spec has no open questions, tasks or notes: what isn't decided is settled wherever the product is planned, and enters the spec once it is.
+Stories and requirements are what matters; the rest serves them. A spec has no open questions, tasks or notes: what isn't decided is settled wherever the work is planned, and enters the spec once it is.
 
 ## The format
 
     .spec/
-      index.json            the root: what the product is and who it is for
+      index.json            the root: what the work is and who it is for
       uploads/
         index.json          "Uploads", with the items below as its children
         retries.json        "Retries"
         errors.json
       cli.json
       assets/
-        backoff.png         a picture an item shows
+        backoff.png         media an item shows or plays
 
-- Every `.json` file in `.spec` is one item. Anything else in the folder is an asset, such as a picture.
-- The folders are the outline. An item's id is its path without `.spec/` and `.json`: `uploads/retries`. A folder's own item is its `index.json` (id `uploads`; the root's is the empty id). Folders nest as deep as the product needs.
+- Every `.json` file in `.spec` is one item. Anything else in the folder is an asset, such as an image, audio clip or video.
+- The folders are the outline. An item's id is its path without `.spec/` and `.json`: `uploads/retries`. A folder's own item is its `index.json` (id `uploads`; the root's is the empty id). Folders nest as deep as the work needs.
 - All items follow one schema. This is `.spec/uploads/retries.json`:
 
     {
@@ -82,6 +83,9 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
           "id": "RET-2",
           "text": "The pause before a retry doubles each time, starting at `retry.first-pause`.",
           "level": "should",
+          "dependsOn": [
+            "#RET-1"
+          ],
           "related": [
             "#retry.first-pause"
           ]
@@ -132,6 +136,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
       ],
       "figures": [
         {
+          "id": "FIG-backoff",
           "src": "assets/backoff.png",
           "alt": "Four pauses, each twice as long as the last",
           "caption": "Pauses double between attempts."
@@ -144,14 +149,16 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
     }
 
 - Only `title` is required. Unknown keys are errors: the app won't show an item that has one.
-- There is no status. Everything in a spec is what the product is to do, except what carries a `deprecation` (below). A spec has no "draft", "accepted" or "built": what is still being decided is tracked where the product is planned, and whether the product meets a requirement is found out by comparing the two.
+- There is no status. Everything in a spec is what the work is to be or do, except what carries a `deprecation` (below). A spec has no "draft", "accepted" or "built": what is still being decided is tracked where the work is planned, and whether the work meets a requirement is found out by comparing the two.
 - A requirement's `level` is `must` (the default), `should` or `may`. Its `id` is unique in the whole spec, not just in its item, and never changes or gets reused: everything that refers to a requirement does so by this id alone, and the app follows a requirement by its id when it compares two versions of the spec, also when it moves to another item. Give each item a short prefix for its requirements (`RET-1`, `RET-2` in Retries; `ERR-1` in Errors) so ids don't collide.
-- A user story has an `id` (`US-1`), `as` (who), `want` (what) and optionally `soThat` (why); the app reads them as "As ..., I want ..., so that ...". Its `requirements` name the requirements that make it true (`#RET-1`), in any item; each has to exist. Stories and requirements share one set of ids: no id is used twice, whichever of the two has it. A story has no level and no versions: reword it freely, and deprecate it when nobody wants it any more.
-- A named value has an `id`, a `type` and a `value` in that type's form: `color` (`"#0969da"`, with an optional `dark` for dark mode), `dimension` (`"16px"`, `"1.5rem"`), `duration` (`"250ms"`, `"30s"`, `"14d"`), `number` (a JSON number, with an optional `unit` such as `"times"`), `text` (wording), `font` (a family or stack) and `list` (an array of names). Its id shares the one set of ids with stories and requirements; dotted names group values (`color.accent`, `color.danger`). Text names a value by its id in backticks, and the app shows what it is next to the name.
+- A story has an `id` (`US-1`) and either `as` (who), `want` (what) and optionally `soThat` (why) — read as "As ..., I want ..., so that ..." — or a direct `text` stating the experiential intent where user-story phrasing doesn't fit. Its `requirements` name the requirements that make it true (`#RET-1`), in any item; each has to exist. Stories, requirements, named values and identified figures share one set of ids: no id is used twice across any of them. A story has no level and no versions: reword it freely, and deprecate it when it is no longer wanted.
+- A named value has an `id`, a `type` and a `value` in that type's form: `color` (`"#0969da"`, with an optional `dark` for dark mode), `palette` (an ordered array of hex colors `["#1a1c2c", "#5d275d", "#b13e53"]`, with an optional `dark` array of the same length), `dimension` (`"16px"`, `"1.5rem"`), `duration` (`"250ms"`, `"30s"`, `"14d"`), `number` (a JSON number, with an optional `unit` such as `"times"`, `"bpm"` or `"bars"`), `text` (wording or notation), `font` (a family or stack) and `list` (an array of names). Its id shares the one set of ids with stories, requirements and identified figures; dotted names group values (`color.accent`, `palette.act-1`). Text names a value by its id in backticks, and the app shows what it is next to the name.
 - When a value changes, what it was goes into its `history` (oldest first) with the `reason`, as for a requirement's version. A value that is no longer used is deprecated with its reason, not deleted.
-- Text (`description`, a requirement's `text`) is plain, not Markdown: a blank line starts a paragraph, lines starting with `- ` form a list, and `backticks` mark code. There are no headings, links or bold.
-- `order` places an item among its siblings, lowest first; items without one follow, by title.
-- `figures` name pictures by their path from `.spec`; the file has to be there. `related` lists ids of other items (`cli`), requirements, stories or values (`#ERR-1`, or with its item: `uploads/errors#ERR-1`); each has to exist. A requirement, a story and a value can have a `related` list of their own, in the same form.
+- Text (`description`, a requirement's `text`, a direct story's `text`) is plain, not Markdown: a blank line starts a paragraph, lines starting with `- ` form a list, and `backticks` mark code or value ids. There are no headings, links or bold.
+- `order` places an item among its siblings, lowest first; items without one follow, by title. `layout` defaults to `"document"`; setting `"layout": "board"` renders the item's live figures and `color` or `palette` values together as a reference or mood board.
+- `figures` name media files (images, audio clips or video) by their path from `.spec`; the file has to be there. A figure can carry an optional `id` (so entries can refer to `#FIG-1` and cut references can carry a `deprecation` with a `reason`), `alt`, `caption`, `dependsOn` and `related`.
+- `dependsOn` on an item, requirement or figure lists ids of other items (`acts/act-1`) or entries (`#ACT1-2`) that must hold or happen first. It models storylines, storyboards, song form, progression gates and structural prerequisites alike as one acyclic graph (DAG): cycles and live entries depending on deprecated targets are errors. Linking a beat requirement to a figure (`#FIG-shot-1`) displays that figure's image or clip right on the beat card in the dependency flow as a visual storyboard; chaining figures with `dependsOn` on a `"layout": "board"` item orders them into numbered storyboard panels. Loops (such as a core gameplay loop or musical repeat) state their return in text or `related` rather than forming a `dependsOn` cycle.
+- `related` lists ids of other items (`cli`) or entries (`#ERR-1`, or with its item: `uploads/errors#ERR-1`); each has to exist. A requirement, story, value and figure can each have a `related` list of their own, in the same form.
 - `$schema` is optional and lets editors check the file.
 
 ## The schema
@@ -182,7 +189,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
               "description": "Why it is no longer wanted."
             },
             "replacedBy": {
-              "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+              "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
               "type": "array",
               "items": {
                 "type": "string",
@@ -194,89 +201,161 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
             "reason"
           ],
           "additionalProperties": false,
-          "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+          "description": "Marks what was dropped from the spec. A requirement, story, value, figure or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
         },
         "order": {
           "description": "Position among its siblings, lowest first. Items without one come last, by title.",
           "type": "number"
         },
+        "layout": {
+          "description": "How the item presents its figures and visual values. Defaults to document; \"board\" arranges live figures and color or palette values together as a reference or mood board.",
+          "type": "string",
+          "enum": [
+            "document",
+            "board"
+          ]
+        },
         "description": {
-          "description": "What this part does and why.",
+          "description": "What this part is and why.",
           "type": "string"
         },
         "stories": {
-          "description": "The user stories this part serves.",
+          "description": "The user stories or experiential intents this part serves.",
           "type": "array",
           "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string",
-                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                "description": "Unique in the whole spec, among user stories and requirements alike, and stable once written. A prefix such as \"US-\" keeps stories apart from requirements."
-              },
-              "as": {
-                "type": "string",
-                "minLength": 1,
-                "description": "Who wants it, as the words after \"As\": \"a commuter uploading on a train\"."
-              },
-              "want": {
-                "type": "string",
-                "minLength": 1,
-                "description": "What they want to do, as the words after \"I want\": \"to send a file without watching it\"."
-              },
-              "soThat": {
-                "description": "What it is for, as the words after \"so that\": \"I can put the phone away\".",
-                "type": "string",
-                "minLength": 1
-              },
-              "requirements": {
-                "description": "The requirements that together make this story true, by id: \"#RET-1\". They can be in any item.",
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "related": {
-                "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "minLength": 1
-                }
-              },
-              "deprecation": {
+            "oneOf": [
+              {
                 "type": "object",
                 "properties": {
-                  "reason": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+                    "description": "Unique in the whole spec, across stories, requirements, values and identified figures alike, and stable once written. A prefix such as \"US-\" keeps stories apart from requirements."
+                  },
+                  "as": {
                     "type": "string",
                     "minLength": 1,
-                    "description": "Why it is no longer wanted."
+                    "description": "Who wants it, as the words after \"As\": \"a commuter uploading on a train\"."
                   },
-                  "replacedBy": {
-                    "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                  "want": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What they want to do, as the words after \"I want\": \"to send a file without watching it\"."
+                  },
+                  "soThat": {
+                    "description": "What it is for, as the words after \"so that\": \"I can put the phone away\".",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "requirements": {
+                    "description": "The requirements that together make this story true, by id: \"#RET-1\". They can be in any item.",
                     "type": "array",
                     "items": {
                       "type": "string",
                       "minLength": 1
                     }
+                  },
+                  "related": {
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "deprecation": {
+                    "type": "object",
+                    "properties": {
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Why it is no longer wanted."
+                      },
+                      "replacedBy": {
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "required": [
+                      "reason"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
                   }
                 },
                 "required": [
-                  "reason"
+                  "id",
+                  "as",
+                  "want"
                 ],
                 "additionalProperties": false,
-                "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                "description": "A user story: who wants what, and why."
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+                    "description": "Unique in the whole spec, across stories, requirements, values and identified figures alike, and stable once written."
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What someone experiencing the work is meant to feel, understand or get from this part, in one sentence, where \"As …, I want …\" doesn't fit."
+                  },
+                  "requirements": {
+                    "description": "The requirements that together make this intent true, by id: \"#MOT-1\". They can be in any item.",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "related": {
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). Written at one end; it holds from both.",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "deprecation": {
+                    "type": "object",
+                    "properties": {
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Why it is no longer wanted."
+                      },
+                      "replacedBy": {
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "required": [
+                      "reason"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
+                  }
+                },
+                "required": [
+                  "id",
+                  "text"
+                ],
+                "additionalProperties": false,
+                "description": "An experiential intent: what the work is meant to evoke or achieve, and which requirements deliver it."
               }
-            },
-            "required": [
-              "id",
-              "as",
-              "want"
-            ],
-            "additionalProperties": false,
-            "description": "A user story: who wants what, and why. It says what the product is for; requirements say what it must do to deliver that."
+            ]
           }
         },
         "requirements": {
@@ -292,7 +371,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
               "text": {
                 "type": "string",
                 "minLength": 1,
-                "description": "One statement that can be checked against the product."
+                "description": "One statement that can be checked against the work."
               },
               "level": {
                 "type": "string",
@@ -355,8 +434,16 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "description": "An earlier version of a requirement: what it said, and why that changed."
                 }
               },
+              "dependsOn": {
+                "description": "What this requirement rests on or comes after: entries (\"#ACT1-2\", \"#MOV-sprint\") or items (\"acts/act-1\"). Directed and acyclic: a cycle, or a live requirement depending on something deprecated, is a problem.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
               "related": {
-                "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -372,7 +459,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                     "description": "Why it is no longer wanted."
                   },
                   "replacedBy": {
-                    "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -384,7 +471,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "reason"
                 ],
                 "additionalProperties": false,
-                "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                "description": "Marks what was dropped from the spec. A requirement, story, value, figure or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
               }
             },
             "required": [
@@ -392,7 +479,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
               "text"
             ],
             "additionalProperties": false,
-            "description": "A single testable statement."
+            "description": "A single checkable statement."
           }
         },
         "values": {
@@ -406,14 +493,14 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "id": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                    "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                    "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
                   },
                   "description": {
                     "description": "What it is for, in a line.",
                     "type": "string"
                   },
                   "related": {
-                    "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -429,7 +516,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                         "description": "Why it is no longer wanted."
                       },
                       "replacedBy": {
-                        "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -441,7 +528,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                       "reason"
                     ],
                     "additionalProperties": false,
-                    "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
                   },
                   "history": {
                     "description": "Everything it was before, oldest first, each with why it changed.",
@@ -467,8 +554,18 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                           "description": "What the value was."
                         },
                         "dark": {
-                          "description": "A color's value in dark mode then, if it had one.",
-                          "type": "string"
+                          "description": "A color's or palette's value in dark mode then, if it had one.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ]
                         },
                         "reason": {
                           "type": "string",
@@ -517,14 +614,14 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "id": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                    "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                    "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"palette.act-1\", \"palette.ashlands\"."
                   },
                   "description": {
                     "description": "What it is for, in a line.",
                     "type": "string"
                   },
                   "related": {
-                    "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). Written at one end; it holds from both.",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -540,7 +637,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                         "description": "Why it is no longer wanted."
                       },
                       "replacedBy": {
-                        "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -552,7 +649,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                       "reason"
                     ],
                     "additionalProperties": false,
-                    "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
                   },
                   "history": {
                     "description": "Everything it was before, oldest first, each with why it changed.",
@@ -578,8 +675,147 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                           "description": "What the value was."
                         },
                         "dark": {
-                          "description": "A color's value in dark mode then, if it had one.",
-                          "type": "string"
+                          "description": "A color's or palette's value in dark mode then, if it had one.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ]
+                        },
+                        "reason": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "Why it was replaced by the next one."
+                        },
+                        "date": {
+                          "description": "When it was replaced, as YYYY-MM-DD.",
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "reason"
+                      ],
+                      "additionalProperties": false,
+                      "description": "What a named value used to be, and why that changed."
+                    }
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "palette"
+                  },
+                  "value": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+                    },
+                    "description": "An ordered set of hex colors shown together as one swatch strip."
+                  },
+                  "dark": {
+                    "description": "The palette in dark mode, when it differs, in the same order.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+                    }
+                  }
+                },
+                "required": [
+                  "id",
+                  "type",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+                    "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                  },
+                  "description": {
+                    "description": "What it is for, in a line.",
+                    "type": "string"
+                  },
+                  "related": {
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "deprecation": {
+                    "type": "object",
+                    "properties": {
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Why it is no longer wanted."
+                      },
+                      "replacedBy": {
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "required": [
+                      "reason"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
+                  },
+                  "history": {
+                    "description": "Everything it was before, oldest first, each with why it changed.",
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ],
+                          "description": "What the value was."
+                        },
+                        "dark": {
+                          "description": "A color's or palette's value in dark mode then, if it had one.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ]
                         },
                         "reason": {
                           "type": "string",
@@ -623,14 +859,14 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "id": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                    "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                    "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
                   },
                   "description": {
                     "description": "What it is for, in a line.",
                     "type": "string"
                   },
                   "related": {
-                    "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -646,7 +882,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                         "description": "Why it is no longer wanted."
                       },
                       "replacedBy": {
-                        "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -658,7 +894,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                       "reason"
                     ],
                     "additionalProperties": false,
-                    "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
                   },
                   "history": {
                     "description": "Everything it was before, oldest first, each with why it changed.",
@@ -684,8 +920,18 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                           "description": "What the value was."
                         },
                         "dark": {
-                          "description": "A color's value in dark mode then, if it had one.",
-                          "type": "string"
+                          "description": "A color's or palette's value in dark mode then, if it had one.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ]
                         },
                         "reason": {
                           "type": "string",
@@ -729,14 +975,14 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "id": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                    "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                    "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
                   },
                   "description": {
                     "description": "What it is for, in a line.",
                     "type": "string"
                   },
                   "related": {
-                    "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -752,7 +998,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                         "description": "Why it is no longer wanted."
                       },
                       "replacedBy": {
-                        "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -764,7 +1010,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                       "reason"
                     ],
                     "additionalProperties": false,
-                    "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
                   },
                   "history": {
                     "description": "Everything it was before, oldest first, each with why it changed.",
@@ -790,8 +1036,18 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                           "description": "What the value was."
                         },
                         "dark": {
-                          "description": "A color's value in dark mode then, if it had one.",
-                          "type": "string"
+                          "description": "A color's or palette's value in dark mode then, if it had one.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ]
                         },
                         "reason": {
                           "type": "string",
@@ -820,7 +1076,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                     "type": "number"
                   },
                   "unit": {
-                    "description": "What is counted, for reading: \"times\", \"MB\", \"items\".",
+                    "description": "What is counted or measured, for reading: \"times\", \"MB\", \"bpm\", \"bars\".",
                     "type": "string",
                     "minLength": 1
                   }
@@ -838,14 +1094,14 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "id": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                    "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                    "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
                   },
                   "description": {
                     "description": "What it is for, in a line.",
                     "type": "string"
                   },
                   "related": {
-                    "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -861,7 +1117,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                         "description": "Why it is no longer wanted."
                       },
                       "replacedBy": {
-                        "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -873,7 +1129,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                       "reason"
                     ],
                     "additionalProperties": false,
-                    "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
                   },
                   "history": {
                     "description": "Everything it was before, oldest first, each with why it changed.",
@@ -899,8 +1155,18 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                           "description": "What the value was."
                         },
                         "dark": {
-                          "description": "A color's value in dark mode then, if it had one.",
-                          "type": "string"
+                          "description": "A color's or palette's value in dark mode then, if it had one.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ]
                         },
                         "reason": {
                           "type": "string",
@@ -927,7 +1193,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   },
                   "value": {
                     "type": "string",
-                    "description": "Wording: a name, a label, a message."
+                    "description": "Wording or notation: a name, a label, a message, a key signature."
                   }
                 },
                 "required": [
@@ -943,14 +1209,14 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "id": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                    "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                    "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
                   },
                   "description": {
                     "description": "What it is for, in a line.",
                     "type": "string"
                   },
                   "related": {
-                    "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -966,7 +1232,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                         "description": "Why it is no longer wanted."
                       },
                       "replacedBy": {
-                        "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -978,7 +1244,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                       "reason"
                     ],
                     "additionalProperties": false,
-                    "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
                   },
                   "history": {
                     "description": "Everything it was before, oldest first, each with why it changed.",
@@ -1004,8 +1270,18 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                           "description": "What the value was."
                         },
                         "dark": {
-                          "description": "A color's value in dark mode then, if it had one.",
-                          "type": "string"
+                          "description": "A color's or palette's value in dark mode then, if it had one.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ]
                         },
                         "reason": {
                           "type": "string",
@@ -1049,14 +1325,14 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "id": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                    "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                    "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
                   },
                   "description": {
                     "description": "What it is for, in a line.",
                     "type": "string"
                   },
                   "related": {
-                    "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                    "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -1072,7 +1348,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                         "description": "Why it is no longer wanted."
                       },
                       "replacedBy": {
-                        "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                        "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -1084,7 +1360,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                       "reason"
                     ],
                     "additionalProperties": false,
-                    "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                    "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
                   },
                   "history": {
                     "description": "Everything it was before, oldest first, each with why it changed.",
@@ -1110,8 +1386,18 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                           "description": "What the value was."
                         },
                         "dark": {
-                          "description": "A color's value in dark mode then, if it had one.",
-                          "type": "string"
+                          "description": "A color's or palette's value in dark mode then, if it had one.",
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          ]
                         },
                         "reason": {
                           "type": "string",
@@ -1142,7 +1428,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                       "type": "string",
                       "minLength": 1
                     },
-                    "description": "A fixed set of names: roles, states, file types."
+                    "description": "A fixed set of names: roles, states, instruments, file types."
                   }
                 },
                 "required": [
@@ -1153,7 +1439,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                 "additionalProperties": false
               }
             ],
-            "description": "A named value: something the product decides once and uses in many places, such as a color, a size, a limit, a timeout or a piece of wording. Requirements refer to it by its id in backticks instead of repeating the value."
+            "description": "A named value: something the work decides once and uses in many places, such as a color, a palette, a size, a tempo, a timeout or a piece of wording. Requirements refer to it by its id in backticks instead of repeating the value."
           }
         },
         "figures": {
@@ -1161,29 +1447,81 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
           "items": {
             "type": "object",
             "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+                "description": "Optional id, unique across the whole spec and stable once written, so entries can refer to this figure (\"#FIG-1\") and deprecations stay recorded."
+              },
               "src": {
                 "type": "string",
                 "minLength": 1,
                 "pattern": "^[^/]",
-                "description": "An image in the spec folder, as a path from that folder: \"assets/retry-timeline.png\"."
+                "description": "An image, audio clip or video in the spec folder, as a path from that folder: \"assets/retry-timeline.png\", \"assets/motif.mp3\"."
               },
               "alt": {
-                "description": "What the image shows, for when it can't be seen.",
+                "description": "What the media shows or sounds like, for when it can't be seen or played.",
                 "type": "string"
               },
               "caption": {
                 "type": "string"
+              },
+              "dependsOn": {
+                "description": "What this figure rests on or comes after: entries (\"#PAL-1\") or items (\"world/ashlands\"). Directed and acyclic.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "related": {
+                "description": "What else in the spec this touches: entries (\"#MOT-1\") or items (\"acts/act-1\"). Written at one end; it holds from both.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "deprecation": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Why this reference or media is no longer wanted."
+                  },
+                  "replacedBy": {
+                    "description": "What takes its place, if anything: entries (\"#FIG-2\") or items (\"visuals/act-2\").",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "additionalProperties": false,
+                "description": "Marks a cut visual or audio reference so it stays known what direction was tried and why it was dropped."
               }
             },
             "required": [
               "src"
             ],
             "additionalProperties": false,
-            "description": "A picture: a mockup, a diagram, a screenshot."
+            "description": "A piece of reference media: a mockup, diagram, screenshot, concept image, audio clip or video."
+          }
+        },
+        "dependsOn": {
+          "description": "What this part rests on or comes after: other items (\"acts/act-1\") or entries (\"#QST-1\"). Directed and acyclic: a cycle, or a live part depending on something deprecated, is a problem.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "related": {
-          "description": "Ids of other items (\"uploads/limits\"), or requirements: \"#LIM-2\" wherever it is, or \"uploads/limits#LIM-2\". \"#LIM-2@1\" names one version.",
+          "description": "Ids of other items (\"uploads/limits\"), or entries: \"#LIM-2\" wherever it is, or \"uploads/limits#LIM-2\". \"#LIM-2@1\" names one version.",
           "type": "array",
           "items": {
             "type": "string",
@@ -1226,7 +1564,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                 "type": "number"
               },
               "values": {
-                "description": "Named values of the part that this product sets differently.",
+                "description": "Named values of the part that this work sets differently.",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -1251,16 +1589,26 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                           }
                         }
                       ],
-                      "description": "What it is in this product."
+                      "description": "What it is in this work."
                     },
                     "dark": {
-                      "description": "For a color: what it is in dark mode in this product.",
-                      "type": "string"
+                      "description": "For a color or palette: what it is in dark mode in this work.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
                     },
                     "reason": {
                       "type": "string",
                       "minLength": 1,
-                      "description": "Why this product sets it differently."
+                      "description": "Why this work sets it differently."
                     }
                   },
                   "required": [
@@ -1272,7 +1620,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                 }
               },
               "waived": {
-                "description": "What of the part doesn't hold in this product.",
+                "description": "What of the part doesn't hold in this work.",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -1280,12 +1628,12 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                     "ref": {
                       "type": "string",
                       "minLength": 1,
-                      "description": "A requirement or story of the part (\"#tandem.SYN-17\"), or a part of it (\"tandem/snapshots\")."
+                      "description": "An entry of the part (\"#tandem.SYN-17\"), or a part of it (\"tandem/snapshots\")."
                     },
                     "reason": {
                       "type": "string",
                       "minLength": 1,
-                      "description": "Why it doesn't hold in this product."
+                      "description": "Why it doesn't hold in this work."
                     }
                   },
                   "required": [
@@ -1304,7 +1652,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
               "tree"
             ],
             "additionalProperties": false,
-            "description": "A part copied from a shared spec in another repository. The copy isn't edited; what this product does differently is recorded here."
+            "description": "A part copied from a shared spec in another repository. The copy isn't edited; what this work does differently is recorded here."
           }
         },
         "shared": {
@@ -1313,7 +1661,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
             "id": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9-]{1,30}$",
-              "description": "The part's permanent id, such as \"tandem\". It never changes, also when the part is renamed. Every story, requirement and value id in the part starts with it and a dot: \"tandem.SYN-1\"."
+              "description": "The part's permanent id, such as \"tandem\". It never changes, also when the part is renamed. Every story, requirement, value and identified figure id in the part starts with it and a dot: \"tandem.SYN-1\"."
             },
             "logo": {
               "description": "Its logo: a square picture in the spec folder, as a path from that folder: \"tandem/logo.png\".",
@@ -1326,10 +1674,10 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
             "id"
           ],
           "additionalProperties": false,
-          "description": "Makes a folder's index.json a shared part: one that several products copy into their spec. The item's title is the part's name, and the folder is named after it; both can change, the id can't."
+          "description": "Makes a folder's index.json a shared part: one that several works copy into their spec. The item's title is the part's name, and the folder is named after it; both can change, the id can't."
         },
         "groundwork": {
-          "description": "Only in a shared part's index.json: what a product must already be like before the part is implemented. What doesn't hold yet is the first work in adopting the part, never a reason to decline it.",
+          "description": "Only in a shared part's index.json: what a work must already be like before the part is implemented. What doesn't hold yet is the first work in adopting the part, never a reason to decline it.",
           "minItems": 1,
           "type": "array",
           "items": {
@@ -1337,7 +1685,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
               {
                 "type": "string",
                 "minLength": 1,
-                "description": "What the product must already be like, in plain words about the product, never about another part: \"The app has settings the user can open, and a part can add a section of its own to them.\" It can be checked by reading the product's spec and code."
+                "description": "What the work must already be like, in plain words about the work, never about another part: \"The app has settings the user can open, and a part can add a section of its own to them.\" It can be checked by reading the work's spec and files."
               },
               {
                 "type": "object",
@@ -1345,7 +1693,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                   "text": {
                     "type": "string",
                     "minLength": 1,
-                    "description": "What the product must already be like, in plain words about the product, never about another part: \"The app has settings the user can open, and a part can add a section of its own to them.\" It can be checked by reading the product's spec and code."
+                    "description": "What the work must already be like, in plain words about the work, never about another part: \"The app has settings the user can open, and a part can add a section of its own to them.\" It can be checked by reading the work's spec and files."
                   },
                   "ways": {
                     "description": "Known ways to make it true, as the part's author suggests them: \"a side panel the screens make room for\". They are a start, not a closed list.",
@@ -1363,7 +1711,7 @@ Stories and requirements are what matters; the rest serves them. A spec has no o
                 "additionalProperties": false
               }
             ],
-            "description": "One thing a product must already be like before the part is implemented. It has no id, and nothing refers to it."
+            "description": "One thing a work must already be like before the part is implemented. It has no id, and nothing refers to it."
           }
         }
       },
@@ -1396,12 +1744,12 @@ A requirement has a version, 1 unless it says otherwise. When what it means chan
 - The numbers have to agree: a requirement at version 3 has a history of versions 1 and 2. Version 1 has no history and needs no `version`.
 - A wording fix that changes nothing about what is promised (a typo, a clearer phrase) is just an edit to `text`: no new version. When in doubt whether the meaning changed, it did.
 - History is never edited or shortened. A mistake in the current version is fixed with the next version.
-- A reference can name a version: `#RET-1@2` in `related`, `RET-1@2` anywhere else. A bare `RET-1` means the current one.
+- A reference can name a version: `#RET-1@2` in `related` or `dependsOn`, `RET-1@2` anywhere else. A bare `RET-1` means the current one.
 - The app shows a requirement's earlier versions with their reasons, and when a pull request is reviewed it shows each new version with its why, and marks a requirement whose text changed without one.
 
 ## Nothing is deleted: deprecation
 
-A requirement that is no longer wanted is not deleted. It stays in its item and gets a `deprecation` that says why. Deprecated means deleted: it no longer holds, the product no longer has to do it, and the app folds it away. It is kept only as a record, so that it is known that it existed and why it was dropped, and so that it doesn't come back unnoticed:
+A requirement that is no longer wanted is not deleted. It stays in its item and gets a `deprecation` that says why. Deprecated means deleted: it no longer holds, the work no longer has to follow it, and the app folds it away. It is kept only as a record, so that it is known that it existed and why it was dropped, and so that it doesn't come back unnoticed:
 
     {
       "id": "RET-4",
@@ -1414,30 +1762,31 @@ A requirement that is no longer wanted is not deleted. It stays in its item and 
       }
     }
 
-- `deprecation.reason` is required: what changed, in a sentence or two someone reading it in a year will understand. `replacedBy` names what takes its place, if anything: requirements (`#RES-1`) or items. When it was deprecated is in git, in the commit that added the record: don't write a date.
+- `deprecation.reason` is required: what changed, in a sentence or two someone reading it in a year will understand. `replacedBy` names what takes its place, if anything: entries (`#RES-1`) or items. When it was deprecated is in git, in the commit that added the record: don't write a date.
 - Leave a deprecated requirement's `text` and `level` as they were: they are the record of what was promised.
-- A user story and a named value are deprecated the same way: a `deprecation` on it.
-- A whole item is deprecated the same way, with a `deprecation` on the item. Its requirements are then all deprecated and need no record of their own. Its file stays where it is.
-- A deprecated requirement's id is never given to another requirement.
-- Before adding a requirement, look among the deprecated ones for the same idea. If it is there, its reason says why it was dropped: don't bring it back without the person you work for saying so.
+- A story, a named value and a figure are deprecated the same way: a `deprecation` on it. Keep deprecated media assets in `.spec` so the rejected visual or sonic reference remains inspectable.
+- A whole item is deprecated the same way, with a `deprecation` on the item. Its entries are then all deprecated and need no record of their own. Its file stays where it is.
+- An id is never reused once deprecated.
+- A live item or entry cannot list a deprecated item or entry in `dependsOn`: update or deprecate the dependent entry too.
+- Before adding a requirement or reference, look among the deprecated ones for the same idea. If it is there, its reason says why it was dropped: don't bring it back without the person you work for saying so.
 - To change what a requirement means, give it a new version (above). To replace it with a different promise altogether, deprecate it and add a new requirement with a new id.
-- The app flags every deleted requirement and item when a pull request is reviewed.
+- The app flags every deleted entry and item when a pull request is reviewed.
 
-## One product, several points of view
+## One work, several points of view
 
-A product is often specified from more than one point of view: what motivates its users, what the research says works, what the law requires. Each is a part of the spec, written to be read on its own, and two of them can state the same behavior. That is fine, as long as the spec agrees with itself.
+A work is often specified from more than one point of view: what motivates its audience or users, how its narrative or progression unfolds, what its mechanics or rules require. Each is a part of the spec, written to be read on its own, and two of them can state or touch the same thing. That is fine, as long as the spec agrees with itself.
 
 - Write each part in its own terms. Don't bend a requirement so that it serves two parts at once.
-- Where a requirement in one part touches one in another, a `related` pointer says so, on either of them. Nothing more is needed: no shared requirement, no "same as".
-- The pointers are yours to keep. The people who write a spec don't work out what touches what; you do, each time you reconcile or check it. Add a pointer wherever two entries state, depend on or limit the same behavior or value, and take out one that no longer means anything.
+- Where an entry in one part rests on or comes after another, `dependsOn` says so. Where two entries simply touch or constrain the same behavior, motif or value without one preceding the other, a `related` pointer says so, on either of them.
+- The pointers are yours to keep. The people who write a spec don't work out everything that touches what; you do, each time you reconcile or check it. Add `dependsOn` or `related` wherever entries depend on, state or limit the same behavior, beat or value, and take out one that no longer means anything.
 - A spec is changed one part at a time, without working out what every other part makes of the change. That is settled afterwards, by reconciling.
 
 ## Reconciling
 
 After a change, and whenever asked to reconcile a spec:
 
-1. For everything that changed, read what it is related to: its own `related`, whatever names it in theirs, and the stories whose `requirements` name it. Whatever no longer holds gets a new version with the reason, or is deprecated with the reason.
-2. Search for what nobody linked: other entries about the same behavior, in any part. Reconcile them too, and add the `related` pointer, so the next change finds them.
+1. For everything that changed, read what touches or depends on it: its own `dependsOn` and `related`, whatever names it in theirs, and the stories whose `requirements` name it. Whatever no longer holds gets a new version with the reason, or is deprecated with the reason.
+2. Search for what nobody linked: other entries about the same behavior, beat, motif or value, in any part. Reconcile them too, and add the `dependsOn` or `related` pointer, so the next change finds them.
 3. Follow your own changes the same way, until nothing is left.
 4. Two entries that contradict each other, with nothing saying which wins, are not yours to settle: report both and ask.
 5. Say which entries were changed by reconciling, apart from the change that caused it.
@@ -1447,20 +1796,20 @@ After a change, and whenever asked to reconcile a spec:
 Whether a spec is consistent can't be proven, and nothing in the format records that it was checked. What you can do is look, carefully, and say what you found. When asked to check a spec:
 
 1. Read all of it, deprecated entries included.
-2. Bring the `related` pointers up to date (above): every pair that touches is linked, and nothing else is.
+2. Bring the `dependsOn` and `related` pointers up to date (above): every pair that depends or touches is linked, there are no `dependsOn` cycles, and nothing extraneous is linked.
 3. Go through every linked pair, every use of a named value, and every story with the requirements that make it true. Look for:
    - two entries that can't both hold;
-   - the same number, limit or wording stated in two places instead of as one named value, whether or not the two agree;
-   - something still wanted that rests on something deprecated, or that brings back what a deprecation dropped;
-   - a story nothing makes true, and a requirement that serves no story and no other requirement, where the part has stories;
+   - the same number, color, limit or wording stated in two places instead of as one named value, whether or not the two agree;
+   - something still wanted that depends on or rests on something deprecated, or that brings back what a deprecation dropped;
+   - a story nothing makes true, and a requirement that serves no story and no other entry, where the part has stories;
    - a requirement whose text no longer fits its own history, or a value used with a meaning its description doesn't have.
 4. Fix what has one right answer: pointers, a value named once, a reference to the entry that replaced a deprecated one. Each fix is a change like any other, with a new version and its reason where the meaning changes.
 5. Don't settle a contradiction. Report it with both ids, what each says, and what deciding either way would change.
 6. End with a plain statement: what you read (how many parts and entries), what you linked, what you fixed, what is left for a person to decide, and whether, apart from that, you found the spec to agree with itself. Say that this is a careful reading and not a proof.
 
-## Parts shared between products
+## Parts shared between works
 
-Products can share a part of their spec, such as how their devices sync. The part is written once, in a spec of its own in its own repository (a catalogue), and each product copies it into its spec.
+Several works can share a part of their spec — whether a sync protocol between apps or a shared world and motif bible across games. The part is written once, in a spec of its own in its own repository (a catalogue), and each work copies it into its spec.
 
 - A shared part is a top-level folder whose `index.json` has `shared`: a permanent id, and optionally a logo (a square picture in the folder). The item's `title` is the part's name, and the folder is named after it.
 
@@ -1470,10 +1819,10 @@ Products can share a part of their spec, such as how their devices sync. The par
         "shared": { "id": "tandem", "logo": "tandem/logo.png" }
       }
 
-- The permanent id never changes. The name and the folder can: a part that is renamed keeps its id, and the products that copied it follow it by that id.
-- Every story, requirement and value id in the part starts with the permanent id and a dot: `tandem.SYN-1`, `tandem.pairing-lifetime`. Ids from different shared parts never collide, and none of them is a product's. The code cites them like any other: `// Spec: tandem.SYN-1`.
-- A shared part names no product, and refers only to itself.
-- A shared part can list `groundwork` in its `index.json`: what a product must already be like before the part is implemented. Each item is a sentence, or an object with the sentence as `text` and `ways`: known ways to make it true, a start and not a closed list.
+- The permanent id never changes. The name and the folder can: a part that is renamed keeps its id, and the works that copied it follow it by that id.
+- Every story, requirement, value and identified figure id in the part starts with the permanent id and a dot: `tandem.SYN-1`, `tandem.pairing-lifetime`. Ids from different shared parts never collide, and none of them is a work's own. Text files cite them like any other: `// Spec: tandem.SYN-1`.
+- A shared part names no specific adopter, and refers only to itself.
+- A shared part can list `groundwork` in its `index.json`: what a work must already be like before the part is implemented. Each item is a sentence, or an object with the sentence as `text` and `ways`: known ways to make it true, a start and not a closed list.
 
       "groundwork": [
         "The app keeps its data in a SQLite database that can be opened a second time, read-only.",
@@ -1483,8 +1832,8 @@ Products can share a part of their spec, such as how their devices sync. The par
         }
       ]
 
-- Groundwork describes the app, never another part: "The app has settings the user can open, and a part can add a section of its own to them.", not "The app uses the settings part." Each item can be checked by reading a product's spec and code, uses the part's own neutral words, and has no id: nothing cites it or refers to it. List only what the part can't bring about itself; what it can, its requirements say. Groundwork is not a dependency between parts, and on any other item it is listed as a problem.
-- A product copies the folder whole, to the same path, and records the copy in `imports` in its root item: the part's permanent `id`, the folder (`at`), the repository it came from (`from`), the `commit` it was copied from, and git's id for the folder at that commit (`tree`):
+- Groundwork describes the work, never another part: "The app has settings the user can open, and a part can add a section of its own to them.", not "The app uses the settings part." Each item can be checked by reading a work's spec and files, uses the part's own neutral words, and has no id: nothing cites it or refers to it. List only what the part can't bring about itself; what it can, its requirements say. Groundwork is not a dependency between parts, and on any other item it is listed as a problem.
+- A work copies the folder whole, to the same path, and records the copy in `imports` in its root item: the part's permanent `id`, the folder (`at`), the repository it came from (`from`), the `commit` it was copied from, and git's id for the folder at that commit (`tree`):
 
       "imports": [
         {
@@ -1500,66 +1849,67 @@ Products can share a part of their spec, such as how their devices sync. The par
       ]
 
 - Don't edit the copy. Change the shared spec, then copy the part again. A copy whose folder isn't the git tree in `tree` is listed as a problem.
-- What the product does differently goes in its import, each with its `reason`: `order` places the part in the product's outline, `values` sets a named value of the part differently, and `waived` lists a requirement, story or part of it that doesn't hold in the product. The code doesn't cite a waived requirement. To promise something else, waive the shared requirement and write the product's own, related to it.
-- The shared part doesn't know the products that use it. A product links its own entries to the shared ones with `related`, written at its end.
-- Copying a newer version is a change to the spec like any other: compare the two, then reconcile what in the product is related to what changed, and search the code for the changed ids. When the part was renamed, the copy moves to its new folder and `at` changes with it; references to the old folder's paths change too, and the ids stay.
+- What the work does differently goes in its import, each with its `reason`: `order` places the part in the work's outline, `values` sets a named value of the part differently, and `waived` lists an entry or part of it that doesn't hold in the work. Files don't cite a waived requirement. To promise something else, waive the shared requirement and write the work's own, related to it.
+- The shared part doesn't know the works that use it. A work links its own entries to the shared ones with `related` or `dependsOn`, written at its end.
+- Copying a newer version is a change to the spec like any other: compare the two, then reconcile what in the work touches or depends on what changed, and search the repository for the changed ids. When the part was renamed, the copy moves to its new folder and `at` changes with it; references to the old folder's paths change too, and the ids stay.
 
 ## Adopting a shared part
 
-A pull request that copies a shared part into a product, or updates the copy, is finished in the product. A product takes a shared part to have all of it: every requirement of the part holds in the product once the pull request is done. What that takes is settled here; don't ask about it. Groundwork is the one place where asking is expected: how to make the product ready for the part is the operator's choice (step 1).
+A pull request that copies a shared part into a work, or updates the copy, is finished in the work. A work takes a shared part to have all of it: every requirement of the part holds in the work once the pull request is done. What that takes is settled here; don't ask about it. Groundwork is the one place where asking is expected: how to make the work ready for the part is the operator's choice (step 1).
 
-1. **Groundwork first.** Before any of the part's code, check each item of the part's `groundwork` against the product's spec and code. Groundwork that doesn't hold is never a reason to decline the part or to stop: it is the first work. For each item that doesn't hold, or holds only in part:
-   - Look into what the product has that comes closest.
-   - Work out two or three concrete ways to make it true in this product, starting from the item's `ways` where it has them, but not limited to them. Say for each what it costs and what it changes.
+1. **Groundwork first.** Before any of the part's implementation, check each item of the part's `groundwork` against the work's spec and files. Groundwork that doesn't hold is never a reason to decline the part or to stop: it is the first work. For each item that doesn't hold, or holds only in part:
+   - Look into what the work has that comes closest.
+   - Work out two or three concrete ways to make it true here, starting from the item's `ways` where it has them, but not limited to them. Say for each what it costs and what it changes.
    - Ask the operator which to take, or whether to waive what in the part depends on it instead.
-   - Write the chosen way into the product's own spec as a requirement of its own, and implement it before the part. A waiver goes into the import's `waived`, with the operator's reason.
+   - Write the chosen way into the work's own spec as a requirement of its own, and implement it before the part. A waiver goes into the import's `waived`, with the operator's reason.
 
    While you wait for an answer, meet everything that doesn't depend on it, as for a contradiction (step 3).
-2. **Cite.** Where the product meets a requirement of the part, the code that meets it and the test that proves it cite it by its namespaced id: `// Spec: tandem.SYN-5`.
-3. **Meet all of it.** Where the product doesn't meet a requirement yet, implement it. Don't ask whether to, and don't propose waiving it: what the product did before, and why it was built that way, is what the shared part replaces. A requirement is waived only when the import's `waived` already says so, with the person's reason, or the operator waived it for groundwork in step 1; leave those out. The one thing to stop for is a contradiction: a requirement of the part that can't hold together with one the product's own spec keeps. Report both and ask which wins (reconciling, above), and meet everything else meanwhile.
-4. **Values.** Constants in the product follow the part's named values, or the import's `values` where the product sets one differently. Each such constant gets a test that fails when it no longer matches the spec.
-5. **What the product had specified itself.** Where the product's own spec states what a shared requirement now states, deprecate the product's entry, with the reason and `replacedBy` the shared id; don't delete it. Point the product's `related` pointers and code citations at the shared id. Entries about the product's own content stay, linked to the shared entries they touch.
-6. **Link.** Reconcile (above): every entry of the product that touches an entry of the part gets a `related` pointer to it, at the product's end.
-7. **Check.** The product's spec checks know shared parts: the copy is unchanged (git's id for its folder is the import's `tree`), every id in it starts with its permanent id, and no code cites a deprecated or waived requirement.
+2. **Cite.** Where text-based files (code, tests, scripts, scores) meet a requirement of the part, cite it by its namespaced id: `// Spec: tandem.SYN-5`.
+3. **Meet all of it.** Where the work doesn't meet a requirement yet, bring it in line. Don't ask whether to, and don't propose waiving it: what the work did before, and why it was done that way, is what the shared part replaces. A requirement is waived only when the import's `waived` already says so, with the person's reason, or the operator waived it for groundwork in step 1; leave those out. The one thing to stop for is a contradiction: a requirement of the part that can't hold together with one the work's own spec keeps. Report both and ask which wins (reconciling, above), and meet everything else meanwhile.
+4. **Values.** Constants, themes or tuning in the work follow the part's named values, or the import's `values` where the work sets one differently. Where automated tests exist, each such constant gets a test that fails when it no longer matches the spec.
+5. **What the work had specified itself.** Where the work's own spec states what a shared requirement now states, deprecate the work's entry, with the reason and `replacedBy` the shared id; don't delete it. Point the work's pointers and citations at the shared id. Entries about the work's own content stay, linked to the shared entries they touch.
+6. **Link.** Reconcile (above): every entry of the work that touches or depends on an entry of the part gets a `related` or `dependsOn` pointer to it, at the work's end.
+7. **Check.** The work's spec checks know shared parts: the copy is unchanged (git's id for its folder is the import's `tree`), every id in it starts with its permanent id, and no file cites a deprecated or waived requirement.
 8. **Leave alone.**
-   - Words: the product keeps its own. The part's description says what its neutral terms mean, and the product's spec says what they are in the product ("the book is the collection"). Don't rename code to the part's words, and never change a name that other devices or versions depend on: wire formats, file names, ports.
-   - Structure: a spec says what must hold, not how. Don't restructure the code to look like another product that uses the same part, or move it into a shared library. Those are decisions of their own, not part of adopting a part.
+   - Words: the work keeps its own. The part's description says what its neutral terms mean, and the work's spec says what they are there ("the book is the collection"). Don't rename code or terms to the part's words, and never change a name that other devices or versions depend on: wire formats, file names, ports.
+   - Structure: a spec says what must hold, not how. Don't restructure files to look like another work that uses the same part, or move code into a shared library. Those are decisions of their own, not part of adopting a part.
 9. **Report** the groundwork you found and how each item was made true, or what was waived instead; what was cited, implemented, deprecated, linked and checked; and what you asked about.
 
-An update is adopted the same way, for what changed: the comparison of the two versions shows it, and the changed ids, searched for in the code, show what to change. Groundwork that is new or changed is checked the same way, first.
+An update is adopted the same way, for what changed: the comparison of the two versions shows it, and the changed ids, searched for in the repository, show what to change. Groundwork that is new or changed is checked the same way, first.
 
 ## A good spec
 
-- It says what the product does and why. It can also say how the product is built, where that is decided and has to hold: an architecture, a data model, a protocol, a limit on what a component may do. Someone who has never seen the code can read an item and know what to expect from that part.
-- The outline follows the product (its features, its surfaces, its internals where they are specified, the rules that hold everywhere), not the source tree.
-- Internals are specified like anything else: as requirements, in words. The format has no field that points at code, and a requirement doesn't lean on a file path or a line number to be understood. Name a component, an interface or a table when the requirement is about it.
-- A requirement is one statement that can be checked against the product. "A failed upload is retried up to five times", not "uploads are robust". If it needs an "and", it is two requirements.
-- Requirements state behavior and limits that can be checked: what happens, when, with which numbers, and what never happens, whether seen by a user or held inside the system. Leave out anything that is true of all software.
+- It says what the work is, does and evokes, and why. It can also say how the work is built or structured, where that is decided and has to hold: an architecture, a narrative arc, a harmonic plan, a mechanic rule. Someone new to the repository can read an item and know what to expect from that part.
+- The outline follows the work (its features, acts, mechanics, world, themes, surfaces, or rules that hold everywhere), not the source tree.
+- Structure and internals are specified like anything else: as requirements, in words, wired with `dependsOn` where one thing rests on or comes after another. The format has no field that points at source files, and a requirement doesn't lean on a file path or a line number to be understood.
+- A requirement is one statement that can be checked against the work. "A failed upload is retried up to five times" or "The reprise enters in D minor after the letter is burned", not "uploads are robust" or "the ending is emotional". If it needs an "and", it is two requirements.
+- Requirements state behavior, canon and limits that can be checked: what happens, when, after what, with which values, and what never happens. Leave out clichés that go without saying for any work in that medium.
 - `summary` is one line that makes sense in a list. `description` gives the reason the part exists, briefly (see "Write little").
-- A user story names a real kind of person and something they want from the product, not a feature ("As a user, I want a retry button" is a requirement in disguise). A part usually has one to three.
-- A number, a color or a piece of wording that more than one requirement depends on is a named value, stated once. Requirements name it (`retry.max`) and don't repeat what it is, so changing it is one change with one reason.
+- A story either names a real kind of person and what they want (`as`, `want`, `soThat`) or states a real experiential goal (`text`), never a feature or implementation detail in disguise. A part usually has one to three.
+- A number, a color, a palette or a piece of wording or notation that more than one requirement depends on is a named value, stated once. Requirements name it (`retry.max`, `palette.ashlands`) and don't repeat what it is, so changing it is one change with one reason.
+- Mood boards (`"layout": "board"`) hold decided visual and sonic direction, not a brainstorming dump. When a reference direction is rejected or superseded, deprecate the figure or palette with the `reason` instead of deleting it.
 - What isn't decided stays out. A spec holds what was decided; don't write a requirement that guesses.
 - A few items with sharp requirements beat many thin ones. Add a folder when an item has grown parts of its own.
 
 ## Keeping a spec
 
-- The spec comes first. A change to what the product does starts as a change to the spec: a new requirement, a new version of one with the reason, or a deprecation with the reason.
-- The spec says what the product does and, where it matters, how it is built. It never says whether that is done. To learn whether a requirement is met, compare the product with it; don't record the answer in the spec.
-- The spec is where named values are decided. Constants, theme files and copy in the product follow it: when a value changes in the spec, change it there too, and don't keep a second definition that can drift.
-- Never delete a requirement, a user story, a named value or an item, never renumber one, never reuse an id, never edit a requirement's history. Moving a requirement to another item keeps its id.
+- The spec comes first. A change to what the work is or does starts as a change to the spec: a new requirement, a new version of one with the reason, or a deprecation with the reason.
+- The spec says what the work is and does. It never says whether that is finished. To learn whether a requirement is met, compare the work with it; don't record completion status in the spec.
+- The spec is where named values are decided. Constants, theme files, tuning tables, palettes and copy in the work follow it: when a value changes in the spec, change it there too, and don't keep a second definition that can drift.
+- Never delete a requirement, a story, a named value, a figure or an item, never renumber one, never reuse an id, never edit a requirement's history. Moving an entry to another item keeps its id.
 - When something isn't decided, ask. Don't write a requirement that guesses, and don't park the question in the spec.
-- A requirement's id (`RET-1`) is the way to refer to it from anywhere else. Ids don't change, so the references stay good.
+- An entry's id (`RET-1`, `FIG-1`) is the way to refer to it from anywhere else. Ids don't change, so the references stay good.
 
-## The code base cites the spec
+## Source files cite the spec
 
-The spec never names code. The code names the spec:
+The spec never names source files. Text-based files in the repository name the spec:
 
-- Where code exists to meet a requirement, a comment says which: `// Spec: RET-1`, or several, `// Spec: RET-1, RET-2`. In whatever comment syntax the language has, alone on its line.
-- A test that proves a requirement carries the same comment, above the test.
+- Where code, dialogue scripts, shaders, scores or other text files with comment syntax implement a requirement, a comment says which: `// Spec: RET-1`, or several, `// Spec: RET-1, RET-2`. In whatever comment syntax the file has (`//`, `#`, `%`, `<!-- -->`), alone on its line.
+- Where automated tests exist to prove a requirement, carry the same comment above the test. Non-software works (or non-code assets) are checked directly against the spec without inventing artificial tests.
 - Cite requirements by id only. Don't copy their text into the comment: the text can get a new version, the id stays.
-- When a requirement gets a new version or is deprecated, search the code base for its id: that is the code and the tests to change or remove.
-- Don't cite an id the spec doesn't have, and take the citation out when the code stops serving the requirement.
+- When a requirement gets a new version or is deprecated, search the repository for its id: those are the places to update or remove.
+- Don't cite an id the spec doesn't have, and take the citation out when a file stops serving the requirement.
 
 ## Checking a spec
 
-Before committing: every file is valid JSON and fits the schema above, every `figures` path exists in `.spec`, every `related` and `replacedBy` id exists (on items and on their requirements, stories and values), every id in a story's `requirements` is a requirement, every requirement above version 1 has the `history` of all its earlier versions with their reasons, every value that changed has what it was in its `history` with the reason, every deprecated story, requirement, value or item has a `deprecation` with its reason, no story, requirement or value id is used twice anywhere in the spec (list them all, for example with `grep -rhoE '"id": *"[^"]+"' .spec | sort | uniq -d`, which must print nothing), only a shared part's `index.json` lists `groundwork`, and every part in the root item's `imports` is unchanged from the commit it was copied from.
+Before committing: every file is valid JSON and fits the schema above, every `figures` path exists in `.spec`, every `dependsOn`, `related` and `replacedBy` id exists (on items and on their requirements, stories, values and figures), `dependsOn` has no cycles and no live item or entry depending on a deprecated target, every id in a story's `requirements` is a requirement (and not deprecated while the story is live), every requirement above version 1 has the `history` of all its earlier versions with their reasons, every value that changed has what it was in its `history` with the reason, every `palette` value with `dark` has the same number of colors in both, every deprecated story, requirement, value, figure or item has a `deprecation` with its reason, no id is used twice anywhere across stories, requirements, values and identified figures (for example `grep -rhoE '"id": *"[^"]+"' .spec | sort | uniq -d` must print nothing beyond root `imports`/`shared`), only a shared part's `index.json` lists `groundwork`, and every part in the root item's `imports` is unchanged from the commit it was copied from.

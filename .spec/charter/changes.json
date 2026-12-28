@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Changes",
-  "summary": "What differs between two versions of a spec, by part, story, requirement and named value.",
+  "summary": "What differs between two versions of a spec, by part, story, requirement, named value and figure.",
   "order": 1,
-  "description": "A line diff of JSON files says which lines changed. Comparing two versions of a spec says what changed in meaning: which parts, stories, requirements and values were added, moved, reworded or taken away.",
+  "description": "A line diff of JSON files says which lines changed. Comparing two versions of a spec says what changed in meaning: which parts, stories, requirements, values and figures were added, moved, reworded, rewired or taken away.",
   "stories": [
     {
       "id": "charter.US-CHG-1",
@@ -22,7 +22,16 @@
   "requirements": [
     {
       "id": "charter.CHG-1",
-      "text": "Items are matched by item id and requirements, user stories and values by their unique id across the whole spec (treating a side without a spec as empty and skipping files with identical git object ids), showing moved items and moved requirements as moved rather than removed."
+      "text": "Items are matched by item id and requirements, stories, values and identified figures by their unique id across the whole spec (treating a side without a spec as empty and skipping files with identical git object ids), showing moved items and moved entries as moved rather than removed.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Items are matched by item id and requirements, user stories and values by their unique id across the whole spec (treating a side without a spec as empty and skipping files with identical git object ids), showing moved items and moved requirements as moved rather than removed.",
+          "reason": "Stories include direct intents and figures can carry stable ids tracked across moves and diffs.",
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "charter.CHG-2",
@@ -30,9 +39,20 @@
     },
     {
       "id": "charter.CHG-3",
-      "text": "Changes follow the outline's order with removed entries in their former place, unchanged requirements can unfold for context, changed figure files show both pictures, shared-part `groundwork` is compared by text and `ways`, and each changed item opens in the spec browser.",
+      "text": "Changes follow the outline's order with removed entries in their former place, unchanged requirements can unfold for context, changed figure media (image, audio or video), `dependsOn` links and item `layout` show old and new states, shared-part `groundwork` is compared by text and `ways`, and each changed item opens in the spec browser.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Changes follow the outline's order with removed entries in their former place, unchanged requirements can unfold for context, changed figure files show both pictures, shared-part `groundwork` is compared by text and `ways`, and each changed item opens in the spec browser.",
+          "reason": "Specs now support audio/video figures, mood-board `layout`, and directed `dependsOn` edges.",
+          "date": "2026-12-28"
+        }
+      ],
       "related": [
-        "#charter.SPC-26"
+        "#charter.SPC-26",
+        "#charter.SPC-28",
+        "#charter.SPC-29"
       ]
     },
     {
@@ -45,9 +65,19 @@
     },
     {
       "id": "charter.CHG-6",
-      "text": "A comparison lists live entries that are related to something that changed and were not changed themselves, with what they say now and what they touch, so they can be checked.",
+      "text": "A comparison lists live entries that are `related` to or `dependsOn` something that changed and were not changed themselves, with what they say now and what they touch or depend on, so they can be checked.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A comparison lists live entries that are related to something that changed and were not changed themselves, with what they say now and what they touch, so they can be checked.",
+          "reason": "Entries linked by directed `dependsOn` edges need reconciliation on upstream changes just like `related` entries.",
+          "date": "2026-12-28"
+        }
+      ],
       "related": [
         "#charter.SPC-16",
+        "#charter.SPC-28",
         "#charter.RWK-6"
       ]
     },

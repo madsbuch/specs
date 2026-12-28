@@ -3,12 +3,12 @@
   "title": "Reworking",
   "summary": "Revise, deprecate and add entries while reading the spec, then hand the validated changes over.",
   "order": 2,
-  "description": "Reading a spec is when what is wrong with it shows. Switching the spec browser to reworking adds controls on the same pages to draft revisions, additions and deprecations with automatic version and deprecation bookkeeping before handing the changes to a coding agent or applying them.",
+  "description": "Reading a spec is when what is wrong with it shows. Switching the spec browser to reworking adds controls on the same pages to draft revisions, additions and deprecations with automatic version and deprecation bookkeeping before handing the changes to an agent or applying them.",
   "stories": [
     {
       "id": "charter.US-RWK-1",
-      "as": "someone shaping a product's spec",
-      "want": "to change it where I read it and hand the validated result to a coding agent",
+      "as": "someone shaping a work's spec",
+      "want": "to change it where I read it and hand the validated result to an agent",
       "soThat": "I never edit `.spec` JSON bookkeeping by hand",
       "requirements": [
         "#charter.RWK-1",
@@ -35,7 +35,21 @@
     },
     {
       "id": "charter.RWK-3",
-      "text": "While reworking, user stories and typed named values (with type-fitting inputs and value `history` plus `reason` on change) can be added, revised and deprecated, a part's `title`, `summary`, `description` and `deprecation` can be edited, and new parts can be added."
+      "text": "While reworking, user stories and direct intents, typed named values including `palette` (with type-fitting inputs and value `history` plus `reason` on change), and figure metadata or deprecations can be added, revised and deprecated, a part's `title`, `summary`, `description`, `layout` and `deprecation` can be edited, and new parts can be added.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "While reworking, user stories and typed named values (with type-fitting inputs and value `history` plus `reason` on change) can be added, revised and deprecated, a part's `title`, `summary`, `description` and `deprecation` can be edited, and new parts can be added.",
+          "reason": "Reworking now covers direct experiential intents, `palette` values, figure deprecations and mood-board `layout`.",
+          "date": "2026-12-28"
+        }
+      ],
+      "related": [
+        "#charter.SPC-14",
+        "#charter.SPC-15",
+        "#charter.SPC-29"
+      ]
     },
     {
       "id": "charter.RWK-4",
@@ -43,16 +57,26 @@
     },
     {
       "id": "charter.RWK-5",
-      "text": "Rework review compares the spec with and without the draft (pointing out anything taken away) and produces schema-valid `.spec` files for a self-contained coding-agent handover stating what changed and why, giving the complete changed files, and asking for the product to be brought in line.",
+      "text": "Rework review compares the spec with and without the draft (pointing out anything taken away) and produces schema-valid `.spec` files for a self-contained agent handover stating what changed and why, giving the complete changed files, and asking for the work to be brought in line.",
       "related": [
         "charter/changes"
       ]
     },
     {
       "id": "charter.RWK-6",
-      "text": "While reworking, `related` pointers on parts, requirements, stories and values can be set; the review lists related entries that didn't change, and the handover tells the coding agent to reconcile related and unlinked entries first and report contradictions instead of settling them.",
+      "text": "While reworking, `related` and `dependsOn` pointers on supported parts and entries can be set; the review lists related or dependent entries that didn't change, and the handover tells the agent to reconcile dependent, related and unlinked entries first and report contradictions instead of settling them.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "While reworking, `related` pointers on parts, requirements, stories and values can be set; the review lists related entries that didn't change, and the handover tells the coding agent to reconcile related and unlinked entries first and report contradictions instead of settling them.",
+          "reason": "Added directed `dependsOn` editing and reconciliation alongside `related` pointers.",
+          "date": "2026-12-28"
+        }
+      ],
       "related": [
         "#charter.SPC-16",
+        "#charter.SPC-28",
         "#charter.CHG-6"
       ]
     }

@@ -1,12 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json",
   "title": "Charter",
-  "summary": "A repository's `.spec` folder says what its code is meant to do: the app reads, validates, searches and hands prompts for it to coding agents.",
+  "summary": "A repository's `.spec` folder says what the work is meant to be and do: the app reads, validates, searches and hands prompts for it to agents.",
   "shared": {
     "id": "charter",
     "logo": "charter/logo.png"
   },
-  "description": "Code says what a program does, not what it was meant to do. A repository's `.spec` folder holds that: one JSON file per part of the product, all following one schema, next to the pictures they show.\n\nEach product that uses Charter says where it reads a repository's `.spec` from (branches and commits on a Git host, or a working tree and local branches on disk) and how it hands agent prompts over (copying a standalone prompt, opening a pull request, or sending instructions straight into an agent session).",
+  "description": "Files in a repository show what a work currently is — code, assets, scripts or scores — not what was decided and why. A repository's `.spec` folder holds that: one JSON file per part of the work, all following one schema, next to the media they show.\n\nEach product that uses Charter says where it reads a repository's `.spec` from (branches and commits on a Git host, or a working tree and local branches on disk) and how it hands agent prompts over (copying a standalone prompt, opening a pull request, or sending instructions straight into an agent session).",
   "groundwork": [
     {
       "text": "The app opens a git repository and can list and read the files of its `.spec` folder on at least one source, such as a branch, a commit or a working tree.",
@@ -34,14 +34,16 @@
     {
       "id": "charter.US-1",
       "as": "someone new to a repository",
-      "want": "to read what the product is meant to do, part by part",
-      "soThat": "I don't have to work it out from the code",
+      "want": "to read what the work is meant to be and do, part by part",
+      "soThat": "I don't have to piece intent together from its files",
       "requirements": [
         "#charter.SPC-1",
         "#charter.SPC-6",
         "#charter.SPC-8",
         "#charter.SPC-14",
-        "#charter.SPC-15"
+        "#charter.SPC-15",
+        "#charter.SPC-28",
+        "#charter.SPC-29"
       ]
     },
     {
@@ -54,13 +56,14 @@
         "#charter.SPC-3",
         "#charter.SPC-4",
         "#charter.SPC-11",
-        "#charter.SPC-13"
+        "#charter.SPC-13",
+        "#charter.SPC-28"
       ]
     },
     {
       "id": "charter.US-3",
-      "as": "someone who builds several products on the same parts",
-      "want": "to specify a shared part once and use it in each product",
+      "as": "someone who builds several works on the same parts",
+      "want": "to specify a shared part once and use it in each work",
       "soThat": "a decision about it is made, and changed, in one place",
       "requirements": [
         "#charter.SPC-19",
@@ -82,7 +85,7 @@
     },
     {
       "id": "charter.SPC-2",
-      "text": "All items follow one schema, published in `madsbuch/specs` as `schema/spec.schema.json` alongside `spec-llms.txt`, which describes the format for coding agents from the same rules and schema."
+      "text": "All items follow one schema, published in `madsbuch/specs` as `schema/spec.schema.json` alongside `spec-llms.txt`, which describes the format for agents from the same rules and schema."
     },
     {
       "id": "charter.SPC-3",
@@ -90,7 +93,16 @@
     },
     {
       "id": "charter.SPC-4",
-      "text": "A figure that isn't in `.spec`, a pointer that leads nowhere, and an id used twice anywhere across requirements, user stories and named values are listed as problems."
+      "text": "A figure file that isn't in `.spec`, a pointer that leads nowhere, and an id used twice anywhere across requirements, stories, named values and identified figures are listed as problems.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A figure that isn't in `.spec`, a pointer that leads nowhere, and an id used twice anywhere across requirements, user stories and named values are listed as problems.",
+          "reason": "Figures can now carry optional ids in the global id namespace so entries can refer to media and mood-board items.",
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "charter.SPC-5",
@@ -98,7 +110,16 @@
     },
     {
       "id": "charter.SPC-6",
-      "text": "The spec's first page has an index of every live and deprecated entry by id and a search over parts, requirements, user stories, values and deprecated entries, narrowable to one kind, ranking exact id matches first, prefix or substring id matches next, current text next, and history or deprecation reasons last, with Enter opening an exact id."
+      "text": "The spec's first page has an index of every live and deprecated entry by id and a search over parts, requirements, stories, values, figures and deprecated entries, narrowable to one kind, ranking exact id matches first, prefix or substring id matches next, current text next, and history or deprecation reasons last, with Enter opening an exact id.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "The spec's first page has an index of every live and deprecated entry by id and a search over parts, requirements, user stories, values and deprecated entries, narrowable to one kind, ranking exact id matches first, prefix or substring id matches next, current text next, and history or deprecation reasons last, with Enter opening an exact id.",
+          "reason": "Stories now include direct experiential intents and figures can carry searchable ids and captions.",
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "charter.SPC-7",
@@ -110,7 +131,7 @@
     },
     {
       "id": "charter.SPC-9",
-      "text": "A repository or source without a spec, the spec browser, and the list of a spec's problems each offer a coding-agent prompt to write or improve the spec that stands on its own: it provides the format, the schema, the current outline and any problems.",
+      "text": "A repository or source without a spec, the spec browser, and the list of a spec's problems each offer an agent prompt to write or improve the spec that stands on its own: it provides the format, the schema, the current outline and any problems.",
       "level": "should"
     },
     {
@@ -119,7 +140,16 @@
     },
     {
       "id": "charter.SPC-11",
-      "text": "A requirement, user story, value or part that is no longer wanted stays in its file with a `deprecation` giving the `reason` and optional `replacedBy` (with no date); deprecated entries are folded away below live ones, excluded from live counts, and still found by search and links."
+      "text": "A requirement, story, value, figure or part that is no longer wanted stays in its file with a `deprecation` giving the `reason` and optional `replacedBy` (with no date); deprecated entries are folded away below live ones, excluded from live counts, and still found by search and links.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A requirement, user story, value or part that is no longer wanted stays in its file with a `deprecation` giving the `reason` and optional `replacedBy` (with no date); deprecated entries are folded away below live ones, excluded from live counts, and still found by search and links.",
+          "reason": "Visual and audio figures can also be deprecated with a reason instead of deleted when creative direction changes.",
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "charter.SPC-12",
@@ -131,27 +161,73 @@
     },
     {
       "id": "charter.SPC-14",
-      "text": "A part can have user stories (`as`, `want`, optional `soThat`, read as one sentence) naming the `requirements` that make them true; a story naming an unknown id, a non-requirement, or a deprecated requirement while the story itself is still wanted is listed as a problem."
+      "text": "A part can have `stories` written either as user stories (`as`, `want`, optional `soThat`, read as one sentence) or as direct experiential intents (`text`), naming the `requirements` that make them true; a story naming an unknown id, a non-requirement, or a deprecated requirement while the story itself is still wanted is listed as a problem.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A part can have user stories (`as`, `want`, optional `soThat`, read as one sentence) naming the `requirements` that make them true; a story naming an unknown id, a non-requirement, or a deprecated requirement while the story itself is still wanted is listed as a problem.",
+          "reason": "Works such as games, music and theatre often state experiential intent directly rather than in 'As …, I want …' user-story form.",
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "charter.SPC-15",
-      "text": "A part can define typed named values (`color` with optional `dark`, `dimension`, `duration`, `number` with optional `unit`, `text`, `font`, `list`) that record earlier values with `reason` in `history`, render as what they are (swatches, size bars, font samples, list chips), and preview inline next to backticked value ids in text."
+      "text": "A part can define typed named values (`color` with optional `dark`, `palette` with optional matching-length `dark`, `dimension`, `duration`, `number` with optional `unit`, `text`, `font`, `list`) that record earlier values with `reason` in `history`, render as what they are (swatches, palette strips, size bars, font samples, list chips), and preview inline next to backticked value ids in text; a `palette` whose `dark` length differs from `value` is listed as a problem.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "A part can define typed named values (`color` with optional `dark`, `dimension`, `duration`, `number` with optional `unit`, `text`, `font`, `list`) that record earlier values with `reason` in `history`, render as what they are (swatches, size bars, font samples, list chips), and preview inline next to backticked value ids in text.",
+          "reason": "Added `palette` values so multi-color palettes for themes, acts, factions or mood boards stay one cohesive value.",
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "charter.SPC-16",
-      "text": "Parts, requirements, user stories and named values can list `related` pointers; a pointer is written at one end and shown at both (including between a story and its requirements), and a pointer that leads nowhere is listed as a problem.",
+      "text": "Parts, requirements, stories, named values and figures can list `related` pointers; a pointer is written at one end and shown at both (including between a story and its requirements), and a pointer that leads nowhere is listed as a problem.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Parts, requirements, user stories and named values can list `related` pointers; a pointer is written at one end and shown at both (including between a story and its requirements), and a pointer that leads nowhere is listed as a problem.",
+          "reason": "Figures can now link to and from related parts and entries.",
+          "date": "2026-12-28"
+        }
+      ],
       "related": [
         "#charter.CHG-6",
-        "#charter.RWK-6"
+        "#charter.RWK-6",
+        "#charter.SPC-28"
       ]
     },
     {
       "id": "charter.SPC-17",
-      "text": "The spec's first page offers a coding-agent prompt to check that the spec agrees with itself: keep `related` pointers current, find duplicates or contradictions, fix what has one answer, report contradictions without settling them, and summarize what was read as a careful reading rather than a proof."
+      "text": "The spec's first page offers an agent prompt to check that the spec agrees with itself: keep `related` and `dependsOn` pointers current, find duplicates or contradictions, fix what has one answer, report contradictions without settling them, and summarize what was read as a careful reading rather than a proof.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "The spec's first page offers a coding-agent prompt to check that the spec agrees with itself: keep `related` pointers current, find duplicates or contradictions, fix what has one answer, report contradictions without settling them, and summarize what was read as a careful reading rather than a proof.",
+          "reason": "Consistency checks also audit directed `dependsOn` links across software and non-software specs.",
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "charter.SPC-18",
-      "text": "The format guide, agent prompts and rework handovers instruct coding agents to cite live requirement ids in code and tests on a standalone `Spec:` comment line while keeping code references out of `.spec`."
+      "text": "The format guide, agent prompts and rework handovers instruct agents to cite live requirement ids on a standalone `Spec:` comment line in text-based source files (such as code, tests, scripts or scores) where comment syntax exists without assuming unit tests for non-software works, while keeping file paths out of `.spec`.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "The format guide, agent prompts and rework handovers instruct coding agents to cite live requirement ids in code and tests on a standalone `Spec:` comment line while keeping code references out of `.spec`.",
+          "reason": "Specs now cover non-software works such as music, musicals and game content alongside code.",
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "charter.SPC-19",
@@ -163,7 +239,7 @@
     },
     {
       "id": "charter.SPC-21",
-      "text": "An import can place its part in the outline with `order`, set a named value differently in `values`, or waive a requirement, story or sub-part in `waived`, each with the `reason`; a missing imported folder or a value or waiver not in the imported part is listed as a problem."
+      "text": "An import can place its part in the outline with `order`, set a named value differently in `values`, or waive an entry or sub-part in `waived`, each with the `reason`; a missing imported folder or a value or waiver not in the imported part is listed as a problem."
     },
     {
       "id": "charter.SPC-22",
@@ -171,11 +247,20 @@
     },
     {
       "id": "charter.SPC-23",
-      "text": "Every story, requirement and value id in a shared part starts with `<id>.`; an id in a shared part without that prefix, an id outside the part using its namespace, or an import whose folder declares another shared id is listed as a problem."
+      "text": "Every story, requirement, value and identified figure id in a shared part starts with `<id>.`; an id in a shared part without that prefix, an id outside the part using its namespace, or an import whose folder declares another shared id is listed as a problem.",
+      "version": 2,
+      "history": [
+        {
+          "version": 1,
+          "text": "Every story, requirement and value id in a shared part starts with `<id>.`; an id in a shared part without that prefix, an id outside the part using its namespace, or an import whose folder declares another shared id is listed as a problem.",
+          "reason": "Figures with an `id` share the global id namespace and follow shared-part namespacing too.",
+          "date": "2026-12-28"
+        }
+      ]
     },
     {
       "id": "charter.SPC-24",
-      "text": "A shared part is shown with its logo, name and permanent id above the part and in place of a folder icon in the outline, both in its catalogue and in every product that copied it.",
+      "text": "A shared part is shown with its logo, name and permanent id above the part and in place of a folder icon in the outline, both in its catalogue and in every work that copied it.",
       "related": [
         "#charter.SPC-22"
       ]
@@ -189,7 +274,7 @@
     },
     {
       "id": "charter.SPC-26",
-      "text": "A shared part's `index.json` can list `groundwork`: plain sentences stating what a product must already be like before the part is implemented, optionally with known `ways`; `groundwork` on an item that isn't a shared part is listed as a problem.",
+      "text": "A shared part's `index.json` can list `groundwork`: plain sentences stating what a work must already be like before the part is implemented, optionally with known `ways`; `groundwork` on an item that isn't a shared part is listed as a problem.",
       "related": [
         "#charter.SPC-22",
         "#charter.CAT-5"
@@ -200,6 +285,28 @@
       "text": "A shared part's page shows its `groundwork` in a section after the part's description and before its stories and requirements, explaining what groundwork is and listing each item with its suggested `ways`.",
       "related": [
         "#charter.SPC-26"
+      ]
+    },
+    {
+      "id": "charter.SPC-28",
+      "text": "Parts, requirements and figures can list directed `dependsOn` pointers to entries or parts that must hold or come first; a `dependsOn` cycle or a live entry or part depending on something deprecated is listed as a problem, and a part with dependencies renders its in-part dependency flow as a graph (displaying linked figure media inline on beat cards as a visual storyboard) while showing cross-part dependencies as badges.",
+      "related": [
+        "#charter.SPC-4",
+        "#charter.SPC-11",
+        "#charter.SPC-16",
+        "#charter.SPC-29",
+        "#charter.CHG-6",
+        "#charter.RWK-6"
+      ]
+    },
+    {
+      "id": "charter.SPC-29",
+      "text": "A part's `figures` render images, audio clips and video from `.spec` inline (with optional `id`, `alt`, `caption`, `dependsOn`, `related` and `deprecation`), and setting an item's `layout` to `board` arranges its live figures (ordered into storyboard panels when chained with `dependsOn`) and `color` or `palette` values together as a tiled reference, mood or storyboard grid.",
+      "related": [
+        "#charter.SPC-4",
+        "#charter.SPC-11",
+        "#charter.SPC-15",
+        "#charter.SPC-28"
       ]
     }
   ],

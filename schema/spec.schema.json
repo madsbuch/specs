@@ -24,7 +24,7 @@
           "description": "Why it is no longer wanted."
         },
         "replacedBy": {
-          "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+          "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
           "type": "array",
           "items": {
             "type": "string",
@@ -36,89 +36,161 @@
         "reason"
       ],
       "additionalProperties": false,
-      "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+      "description": "Marks what was dropped from the spec. A requirement, story, value, figure or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
     },
     "order": {
       "description": "Position among its siblings, lowest first. Items without one come last, by title.",
       "type": "number"
     },
+    "layout": {
+      "description": "How the item presents its figures and visual values. Defaults to document; \"board\" arranges live figures and color or palette values together as a reference or mood board.",
+      "type": "string",
+      "enum": [
+        "document",
+        "board"
+      ]
+    },
     "description": {
-      "description": "What this part does and why.",
+      "description": "What this part is and why.",
       "type": "string"
     },
     "stories": {
-      "description": "The user stories this part serves.",
+      "description": "The user stories or experiential intents this part serves.",
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-            "description": "Unique in the whole spec, among user stories and requirements alike, and stable once written. A prefix such as \"US-\" keeps stories apart from requirements."
-          },
-          "as": {
-            "type": "string",
-            "minLength": 1,
-            "description": "Who wants it, as the words after \"As\": \"a commuter uploading on a train\"."
-          },
-          "want": {
-            "type": "string",
-            "minLength": 1,
-            "description": "What they want to do, as the words after \"I want\": \"to send a file without watching it\"."
-          },
-          "soThat": {
-            "description": "What it is for, as the words after \"so that\": \"I can put the phone away\".",
-            "type": "string",
-            "minLength": 1
-          },
-          "requirements": {
-            "description": "The requirements that together make this story true, by id: \"#RET-1\". They can be in any item.",
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "related": {
-            "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          "deprecation": {
+        "oneOf": [
+          {
             "type": "object",
             "properties": {
-              "reason": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+                "description": "Unique in the whole spec, across stories, requirements, values and identified figures alike, and stable once written. A prefix such as \"US-\" keeps stories apart from requirements."
+              },
+              "as": {
                 "type": "string",
                 "minLength": 1,
-                "description": "Why it is no longer wanted."
+                "description": "Who wants it, as the words after \"As\": \"a commuter uploading on a train\"."
               },
-              "replacedBy": {
-                "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+              "want": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What they want to do, as the words after \"I want\": \"to send a file without watching it\"."
+              },
+              "soThat": {
+                "description": "What it is for, as the words after \"so that\": \"I can put the phone away\".",
+                "type": "string",
+                "minLength": 1
+              },
+              "requirements": {
+                "description": "The requirements that together make this story true, by id: \"#RET-1\". They can be in any item.",
                 "type": "array",
                 "items": {
                   "type": "string",
                   "minLength": 1
                 }
+              },
+              "related": {
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "deprecation": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Why it is no longer wanted."
+                  },
+                  "replacedBy": {
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "additionalProperties": false,
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
               }
             },
             "required": [
-              "reason"
+              "id",
+              "as",
+              "want"
             ],
             "additionalProperties": false,
-            "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+            "description": "A user story: who wants what, and why."
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+                "description": "Unique in the whole spec, across stories, requirements, values and identified figures alike, and stable once written."
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What someone experiencing the work is meant to feel, understand or get from this part, in one sentence, where \"As …, I want …\" doesn't fit."
+              },
+              "requirements": {
+                "description": "The requirements that together make this intent true, by id: \"#MOT-1\". They can be in any item.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "related": {
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). Written at one end; it holds from both.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "deprecation": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Why it is no longer wanted."
+                  },
+                  "replacedBy": {
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "additionalProperties": false,
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ],
+            "additionalProperties": false,
+            "description": "An experiential intent: what the work is meant to evoke or achieve, and which requirements deliver it."
           }
-        },
-        "required": [
-          "id",
-          "as",
-          "want"
-        ],
-        "additionalProperties": false,
-        "description": "A user story: who wants what, and why. It says what the product is for; requirements say what it must do to deliver that."
+        ]
       }
     },
     "requirements": {
@@ -134,7 +206,7 @@
           "text": {
             "type": "string",
             "minLength": 1,
-            "description": "One statement that can be checked against the product."
+            "description": "One statement that can be checked against the work."
           },
           "level": {
             "type": "string",
@@ -197,8 +269,16 @@
               "description": "An earlier version of a requirement: what it said, and why that changed."
             }
           },
+          "dependsOn": {
+            "description": "What this requirement rests on or comes after: entries (\"#ACT1-2\", \"#MOV-sprint\") or items (\"acts/act-1\"). Directed and acyclic: a cycle, or a live requirement depending on something deprecated, is a problem.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
           "related": {
-            "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+            "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
             "type": "array",
             "items": {
               "type": "string",
@@ -214,7 +294,7 @@
                 "description": "Why it is no longer wanted."
               },
               "replacedBy": {
-                "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -226,7 +306,7 @@
               "reason"
             ],
             "additionalProperties": false,
-            "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+            "description": "Marks what was dropped from the spec. A requirement, story, value, figure or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
           }
         },
         "required": [
@@ -234,7 +314,7 @@
           "text"
         ],
         "additionalProperties": false,
-        "description": "A single testable statement."
+        "description": "A single checkable statement."
       }
     },
     "values": {
@@ -248,14 +328,14 @@
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
               },
               "description": {
                 "description": "What it is for, in a line.",
                 "type": "string"
               },
               "related": {
-                "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -271,7 +351,7 @@
                     "description": "Why it is no longer wanted."
                   },
                   "replacedBy": {
-                    "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -283,7 +363,7 @@
                   "reason"
                 ],
                 "additionalProperties": false,
-                "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
               },
               "history": {
                 "description": "Everything it was before, oldest first, each with why it changed.",
@@ -309,8 +389,18 @@
                       "description": "What the value was."
                     },
                     "dark": {
-                      "description": "A color's value in dark mode then, if it had one.",
-                      "type": "string"
+                      "description": "A color's or palette's value in dark mode then, if it had one.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
                     },
                     "reason": {
                       "type": "string",
@@ -359,14 +449,14 @@
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"palette.act-1\", \"palette.ashlands\"."
               },
               "description": {
                 "description": "What it is for, in a line.",
                 "type": "string"
               },
               "related": {
-                "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). Written at one end; it holds from both.",
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -382,7 +472,7 @@
                     "description": "Why it is no longer wanted."
                   },
                   "replacedBy": {
-                    "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -394,7 +484,7 @@
                   "reason"
                 ],
                 "additionalProperties": false,
-                "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
               },
               "history": {
                 "description": "Everything it was before, oldest first, each with why it changed.",
@@ -420,8 +510,147 @@
                       "description": "What the value was."
                     },
                     "dark": {
-                      "description": "A color's value in dark mode then, if it had one.",
-                      "type": "string"
+                      "description": "A color's or palette's value in dark mode then, if it had one.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Why it was replaced by the next one."
+                    },
+                    "date": {
+                      "description": "When it was replaced, as YYYY-MM-DD.",
+                      "type": "string",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "description": "What a named value used to be, and why that changed."
+                }
+              },
+              "type": {
+                "type": "string",
+                "const": "palette"
+              },
+              "value": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+                },
+                "description": "An ordered set of hex colors shown together as one swatch strip."
+              },
+              "dark": {
+                "description": "The palette in dark mode, when it differs, in the same order.",
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "pattern": "^#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+                "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+              },
+              "description": {
+                "description": "What it is for, in a line.",
+                "type": "string"
+              },
+              "related": {
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "deprecation": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Why it is no longer wanted."
+                  },
+                  "replacedBy": {
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "additionalProperties": false,
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
+              },
+              "history": {
+                "description": "Everything it was before, oldest first, each with why it changed.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ],
+                      "description": "What the value was."
+                    },
+                    "dark": {
+                      "description": "A color's or palette's value in dark mode then, if it had one.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
                     },
                     "reason": {
                       "type": "string",
@@ -465,14 +694,14 @@
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
               },
               "description": {
                 "description": "What it is for, in a line.",
                 "type": "string"
               },
               "related": {
-                "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -488,7 +717,7 @@
                     "description": "Why it is no longer wanted."
                   },
                   "replacedBy": {
-                    "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -500,7 +729,7 @@
                   "reason"
                 ],
                 "additionalProperties": false,
-                "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
               },
               "history": {
                 "description": "Everything it was before, oldest first, each with why it changed.",
@@ -526,8 +755,18 @@
                       "description": "What the value was."
                     },
                     "dark": {
-                      "description": "A color's value in dark mode then, if it had one.",
-                      "type": "string"
+                      "description": "A color's or palette's value in dark mode then, if it had one.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
                     },
                     "reason": {
                       "type": "string",
@@ -571,14 +810,14 @@
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
               },
               "description": {
                 "description": "What it is for, in a line.",
                 "type": "string"
               },
               "related": {
-                "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -594,7 +833,7 @@
                     "description": "Why it is no longer wanted."
                   },
                   "replacedBy": {
-                    "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -606,7 +845,7 @@
                   "reason"
                 ],
                 "additionalProperties": false,
-                "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
               },
               "history": {
                 "description": "Everything it was before, oldest first, each with why it changed.",
@@ -632,8 +871,18 @@
                       "description": "What the value was."
                     },
                     "dark": {
-                      "description": "A color's value in dark mode then, if it had one.",
-                      "type": "string"
+                      "description": "A color's or palette's value in dark mode then, if it had one.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
                     },
                     "reason": {
                       "type": "string",
@@ -662,7 +911,7 @@
                 "type": "number"
               },
               "unit": {
-                "description": "What is counted, for reading: \"times\", \"MB\", \"items\".",
+                "description": "What is counted or measured, for reading: \"times\", \"MB\", \"bpm\", \"bars\".",
                 "type": "string",
                 "minLength": 1
               }
@@ -680,14 +929,14 @@
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
               },
               "description": {
                 "description": "What it is for, in a line.",
                 "type": "string"
               },
               "related": {
-                "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -703,7 +952,7 @@
                     "description": "Why it is no longer wanted."
                   },
                   "replacedBy": {
-                    "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -715,7 +964,7 @@
                   "reason"
                 ],
                 "additionalProperties": false,
-                "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
               },
               "history": {
                 "description": "Everything it was before, oldest first, each with why it changed.",
@@ -741,8 +990,18 @@
                       "description": "What the value was."
                     },
                     "dark": {
-                      "description": "A color's value in dark mode then, if it had one.",
-                      "type": "string"
+                      "description": "A color's or palette's value in dark mode then, if it had one.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
                     },
                     "reason": {
                       "type": "string",
@@ -769,7 +1028,7 @@
               },
               "value": {
                 "type": "string",
-                "description": "Wording: a name, a label, a message."
+                "description": "Wording or notation: a name, a label, a message, a key signature."
               }
             },
             "required": [
@@ -785,14 +1044,14 @@
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
               },
               "description": {
                 "description": "What it is for, in a line.",
                 "type": "string"
               },
               "related": {
-                "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -808,7 +1067,7 @@
                     "description": "Why it is no longer wanted."
                   },
                   "replacedBy": {
-                    "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -820,7 +1079,7 @@
                   "reason"
                 ],
                 "additionalProperties": false,
-                "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
               },
               "history": {
                 "description": "Everything it was before, oldest first, each with why it changed.",
@@ -846,8 +1105,18 @@
                       "description": "What the value was."
                     },
                     "dark": {
-                      "description": "A color's value in dark mode then, if it had one.",
-                      "type": "string"
+                      "description": "A color's or palette's value in dark mode then, if it had one.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
                     },
                     "reason": {
                       "type": "string",
@@ -891,14 +1160,14 @@
               "id": {
                 "type": "string",
                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
-                "description": "Unique in the whole spec, among values, user stories and requirements alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
+                "description": "Unique in the whole spec, across values, stories, requirements and identified figures alike, and stable once written. Dotted names group them: \"color.accent\", \"retry.max\"."
               },
               "description": {
                 "description": "What it is for, in a line.",
                 "type": "string"
               },
               "related": {
-                "description": "What else in the spec this touches: requirements, stories or values (\"#LIM-2\"), or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
+                "description": "What else in the spec this touches: entries (\"#LIM-2\") or items (\"uploads/limits\"). A change here may matter there. Written at one end; it holds from both.",
                 "type": "array",
                 "items": {
                   "type": "string",
@@ -914,7 +1183,7 @@
                     "description": "Why it is no longer wanted."
                   },
                   "replacedBy": {
-                    "description": "What takes its place, if anything: requirements (\"#RET-7\") or items (\"uploads/resume\").",
+                    "description": "What takes its place, if anything: entries (\"#RET-7\") or items (\"uploads/resume\").",
                     "type": "array",
                     "items": {
                       "type": "string",
@@ -926,7 +1195,7 @@
                   "reason"
                 ],
                 "additionalProperties": false,
-                "description": "Marks what was dropped from the spec. A requirement, story, value or item that is no longer wanted is not deleted from its file: it stays, with this record, so it stays known that it existed, that it was dropped, and why. It is never deleted, and its id is never used again."
+                "description": "Marks what was dropped from the spec. It stays in its file with this record, is never deleted, and its id is never used again."
               },
               "history": {
                 "description": "Everything it was before, oldest first, each with why it changed.",
@@ -952,8 +1221,18 @@
                       "description": "What the value was."
                     },
                     "dark": {
-                      "description": "A color's value in dark mode then, if it had one.",
-                      "type": "string"
+                      "description": "A color's or palette's value in dark mode then, if it had one.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
                     },
                     "reason": {
                       "type": "string",
@@ -984,7 +1263,7 @@
                   "type": "string",
                   "minLength": 1
                 },
-                "description": "A fixed set of names: roles, states, file types."
+                "description": "A fixed set of names: roles, states, instruments, file types."
               }
             },
             "required": [
@@ -995,7 +1274,7 @@
             "additionalProperties": false
           }
         ],
-        "description": "A named value: something the product decides once and uses in many places, such as a color, a size, a limit, a timeout or a piece of wording. Requirements refer to it by its id in backticks instead of repeating the value."
+        "description": "A named value: something the work decides once and uses in many places, such as a color, a palette, a size, a tempo, a timeout or a piece of wording. Requirements refer to it by its id in backticks instead of repeating the value."
       }
     },
     "figures": {
@@ -1003,29 +1282,81 @@
       "items": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "description": "Optional id, unique across the whole spec and stable once written, so entries can refer to this figure (\"#FIG-1\") and deprecations stay recorded."
+          },
           "src": {
             "type": "string",
             "minLength": 1,
             "pattern": "^[^/]",
-            "description": "An image in the spec folder, as a path from that folder: \"assets/retry-timeline.png\"."
+            "description": "An image, audio clip or video in the spec folder, as a path from that folder: \"assets/retry-timeline.png\", \"assets/motif.mp3\"."
           },
           "alt": {
-            "description": "What the image shows, for when it can't be seen.",
+            "description": "What the media shows or sounds like, for when it can't be seen or played.",
             "type": "string"
           },
           "caption": {
             "type": "string"
+          },
+          "dependsOn": {
+            "description": "What this figure rests on or comes after: entries (\"#PAL-1\") or items (\"world/ashlands\"). Directed and acyclic.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "related": {
+            "description": "What else in the spec this touches: entries (\"#MOT-1\") or items (\"acts/act-1\"). Written at one end; it holds from both.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "deprecation": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Why this reference or media is no longer wanted."
+              },
+              "replacedBy": {
+                "description": "What takes its place, if anything: entries (\"#FIG-2\") or items (\"visuals/act-2\").",
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "reason"
+            ],
+            "additionalProperties": false,
+            "description": "Marks a cut visual or audio reference so it stays known what direction was tried and why it was dropped."
           }
         },
         "required": [
           "src"
         ],
         "additionalProperties": false,
-        "description": "A picture: a mockup, a diagram, a screenshot."
+        "description": "A piece of reference media: a mockup, diagram, screenshot, concept image, audio clip or video."
+      }
+    },
+    "dependsOn": {
+      "description": "What this part rests on or comes after: other items (\"acts/act-1\") or entries (\"#QST-1\"). Directed and acyclic: a cycle, or a live part depending on something deprecated, is a problem.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
       }
     },
     "related": {
-      "description": "Ids of other items (\"uploads/limits\"), or requirements: \"#LIM-2\" wherever it is, or \"uploads/limits#LIM-2\". \"#LIM-2@1\" names one version.",
+      "description": "Ids of other items (\"uploads/limits\"), or entries: \"#LIM-2\" wherever it is, or \"uploads/limits#LIM-2\". \"#LIM-2@1\" names one version.",
       "type": "array",
       "items": {
         "type": "string",
@@ -1068,7 +1399,7 @@
             "type": "number"
           },
           "values": {
-            "description": "Named values of the part that this product sets differently.",
+            "description": "Named values of the part that this work sets differently.",
             "type": "array",
             "items": {
               "type": "object",
@@ -1093,16 +1424,26 @@
                       }
                     }
                   ],
-                  "description": "What it is in this product."
+                  "description": "What it is in this work."
                 },
                 "dark": {
-                  "description": "For a color: what it is in dark mode in this product.",
-                  "type": "string"
+                  "description": "For a color or palette: what it is in dark mode in this work.",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ]
                 },
                 "reason": {
                   "type": "string",
                   "minLength": 1,
-                  "description": "Why this product sets it differently."
+                  "description": "Why this work sets it differently."
                 }
               },
               "required": [
@@ -1114,7 +1455,7 @@
             }
           },
           "waived": {
-            "description": "What of the part doesn't hold in this product.",
+            "description": "What of the part doesn't hold in this work.",
             "type": "array",
             "items": {
               "type": "object",
@@ -1122,12 +1463,12 @@
                 "ref": {
                   "type": "string",
                   "minLength": 1,
-                  "description": "A requirement or story of the part (\"#tandem.SYN-17\"), or a part of it (\"tandem/snapshots\")."
+                  "description": "An entry of the part (\"#tandem.SYN-17\"), or a part of it (\"tandem/snapshots\")."
                 },
                 "reason": {
                   "type": "string",
                   "minLength": 1,
-                  "description": "Why it doesn't hold in this product."
+                  "description": "Why it doesn't hold in this work."
                 }
               },
               "required": [
@@ -1146,7 +1487,7 @@
           "tree"
         ],
         "additionalProperties": false,
-        "description": "A part copied from a shared spec in another repository. The copy isn't edited; what this product does differently is recorded here."
+        "description": "A part copied from a shared spec in another repository. The copy isn't edited; what this work does differently is recorded here."
       }
     },
     "shared": {
@@ -1155,7 +1496,7 @@
         "id": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9-]{1,30}$",
-          "description": "The part's permanent id, such as \"tandem\". It never changes, also when the part is renamed. Every story, requirement and value id in the part starts with it and a dot: \"tandem.SYN-1\"."
+          "description": "The part's permanent id, such as \"tandem\". It never changes, also when the part is renamed. Every story, requirement, value and identified figure id in the part starts with it and a dot: \"tandem.SYN-1\"."
         },
         "logo": {
           "description": "Its logo: a square picture in the spec folder, as a path from that folder: \"tandem/logo.png\".",
@@ -1168,10 +1509,10 @@
         "id"
       ],
       "additionalProperties": false,
-      "description": "Makes a folder's index.json a shared part: one that several products copy into their spec. The item's title is the part's name, and the folder is named after it; both can change, the id can't."
+      "description": "Makes a folder's index.json a shared part: one that several works copy into their spec. The item's title is the part's name, and the folder is named after it; both can change, the id can't."
     },
     "groundwork": {
-      "description": "Only in a shared part's index.json: what a product must already be like before the part is implemented. What doesn't hold yet is the first work in adopting the part, never a reason to decline it.",
+      "description": "Only in a shared part's index.json: what a work must already be like before the part is implemented. What doesn't hold yet is the first work in adopting the part, never a reason to decline it.",
       "minItems": 1,
       "type": "array",
       "items": {
@@ -1179,7 +1520,7 @@
           {
             "type": "string",
             "minLength": 1,
-            "description": "What the product must already be like, in plain words about the product, never about another part: \"The app has settings the user can open, and a part can add a section of its own to them.\" It can be checked by reading the product's spec and code."
+            "description": "What the work must already be like, in plain words about the work, never about another part: \"The app has settings the user can open, and a part can add a section of its own to them.\" It can be checked by reading the work's spec and files."
           },
           {
             "type": "object",
@@ -1187,7 +1528,7 @@
               "text": {
                 "type": "string",
                 "minLength": 1,
-                "description": "What the product must already be like, in plain words about the product, never about another part: \"The app has settings the user can open, and a part can add a section of its own to them.\" It can be checked by reading the product's spec and code."
+                "description": "What the work must already be like, in plain words about the work, never about another part: \"The app has settings the user can open, and a part can add a section of its own to them.\" It can be checked by reading the work's spec and files."
               },
               "ways": {
                 "description": "Known ways to make it true, as the part's author suggests them: \"a side panel the screens make room for\". They are a start, not a closed list.",
@@ -1205,7 +1546,7 @@
             "additionalProperties": false
           }
         ],
-        "description": "One thing a product must already be like before the part is implemented. It has no id, and nothing refers to it."
+        "description": "One thing a work must already be like before the part is implemented. It has no id, and nothing refers to it."
       }
     }
   },

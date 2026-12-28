@@ -3,8 +3,9 @@
 The nexus for the `.spec` format and the shared specification parts that more than
 one product builds on:
 
-- **[`spec-llms.txt`](spec-llms.txt)** — Complete standalone format guide for coding agents (how a `.spec` folder is structured, versioning, deprecation, reconciliation, consistency checks, and adopting shared parts).
+- **[`spec-llms.txt`](spec-llms.txt)** — Complete standalone format guide for agents (how a `.spec` folder is structured, dependencies, media and mood boards, versioning, deprecation, reconciliation, consistency checks, and adopting shared parts).
 - **[`schema/spec.schema.json`](schema/spec.schema.json)** — JSON Schema (`https://raw.githubusercontent.com/madsbuch/specs/main/schema/spec.schema.json`) that every `.spec/**/*.json` item follows.
+- **[`skills/`](skills)** — Domain skills (`skills/<name>/SKILL.md`) teaching agents how to apply the generic `.spec` format to specific kinds of works (such as [`specs-for-games`](skills/specs-for-games/SKILL.md)).
 - **Shared parts (`.spec/<part>/`)** — Reusable specification parts, each with a name, a logo and a permanent id, written in the [spec format](spec-llms.txt).
 
 A product copies the parts it uses into its own `.spec`, at the same path, and
@@ -14,7 +15,7 @@ checks like any other, and its code cites the shared requirements by id
 
 | | Part | Id | What it says | Used by |
 | --- | --- | --- | --- | --- |
-| <img src=".spec/charter/logo.png" width="40" alt=""> | [Charter](.spec/charter) | `charter` | The `.spec` system itself: reading, validating and searching a repository's `.spec` folder, comparing two versions by meaning and promises taken away, reworking entries with automatic version and deprecation bookkeeping, browsing shared-spec catalogues, and generating standalone prompts and handovers for coding agents. | Better GitHub, Atlas |
+| <img src=".spec/charter/logo.png" width="40" alt=""> | [Charter](.spec/charter) | `charter` | The `.spec` system itself: reading, validating and searching a repository's `.spec` folder (including acyclic `dependsOn` graphs, audio/video/image figures, `palette` values and mood boards), comparing two versions by meaning and promises taken away, reworking entries with automatic version and deprecation bookkeeping, browsing shared-spec catalogues, and generating standalone prompts and handovers for agents. | Better GitHub, Atlas |
 | <img src=".spec/tandem/logo.png" width="40" alt=""> | [Tandem](.spec/tandem) | `tandem` | Peer-to-peer sync between a collection's devices on the local network: discovery, pairing, the channel, merging (SQLite rows by hybrid logical clock), change tracking, snapshots, and saying why a device can't be reached. | Commonplace |
 | <img src=".spec/keel/logo.png" width="40" alt=""> | [Keel](.spec/keel) | `keel` | Engineering rules for an app of React and TypeScript in a Tauri shell, over SQLite: the stack, a build that fails on any type or lint error, packages only once they've aged, type safety (no casts, `!`, `any` or unsafe Rust) and the JSON boundary (untrusted JSON only through a schema, with a library such as zod). | Commonplace |
 | <img src=".spec/counsel/logo.png" width="40" alt=""> | [Counsel](.spec/counsel) | `counsel` | An agent in the app on a model from OpenRouter: a profession rather than a persona, the user's own key and choice of model, conversations kept as separate chats, reading the app's data with SQL or read tools that can't write, and changing the app when asked. | |
@@ -71,7 +72,7 @@ one part without the others:
   ```
 
 `bun run check` (or `npm run check`) checks all of this, together with the schema,
-`spec-llms.txt`, references and histories.
+`spec-llms.txt`, `skills/`, references, dependency graphs and histories.
 
 ## Using a shared part in a product
 
